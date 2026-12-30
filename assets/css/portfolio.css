@@ -122,7 +122,7 @@ html[data-theme="dark"] .pf-note {
 
 /* The portfolio page is full width; keep it to a readable column. */
 .pf-page {
-  max-width: 72rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 0 1rem;
 }
@@ -130,7 +130,7 @@ html[data-theme="dark"] .pf-note {
 /* Project cards */
 .pf-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
   gap: 1.5rem;
   margin: 1.25rem 0 0;
   padding: 0;

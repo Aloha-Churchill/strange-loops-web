@@ -9,13 +9,11 @@ image: way-of-water.webp
 alt: The Spettacolo editor. Red and white boats form a Swiss flag on a lake above a music timeline with motion and
   light tracks.
 caption: The editor, with a fleet of boats in formation above the music timeline.
-video: way-of-water-sim.mp4
-poster: way-of-water-sim-poster.webp
-video_caption: A show running in the in-browser simulator. The boats move from a grid to a circle to a heart, with
-  their lights changing as the show plays.
 supervisors: Dr. Aswin Ramachandran Venkatapathy, Prof. Raffaello D'Andrea and Dr. Barbara Solenthaler
 tools: React, Three.js, Python, FastAPI, ROS 2
 links:
+  - name: Way of Water at ETH Zurich
+    url: https://wayofwater.ethz.ch/
   - name: Demo video
     url: https://drive.google.com/file/d/1q-ZqZqZDbmNjia-CBKRYDHRs5vDFVpb0/view
 ---
