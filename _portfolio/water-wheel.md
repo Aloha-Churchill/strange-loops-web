@@ -39,7 +39,7 @@ Resources:
 
 - [YouTube video](https://www.youtube.com/watch?v=OPfjoAQxvcQ)
 - [Water wheel efficiencies (Wikipedia)](https://en.wikipedia.org/wiki/Water_wheel)
-- [Müller & Kauppert, Performance characteristics of water wheels (2004)](https://eprints.soton.ac.uk/53600)
+- [Müller & Kauppert, Performance characteristics of water wheels (2004)](https://doi.org/10.1080/00221686.2004.9641215)
 - [Poncelet wheel (Wikipedia)](https://en.wikipedia.org/wiki/Poncelet_wheel)
 - [Poncelet wheel (Waterwheel Factory)](https://waterwheelfactory.com/poncelet.html)
 - [Pelton wheel (Wikipedia)](https://en.wikipedia.org/wiki/Pelton_wheel)

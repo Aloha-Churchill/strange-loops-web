@@ -39,5 +39,6 @@ The final canyon scene has 1.1 million fluid particles, 265,000 rock boundary pa
 
 Resources:
 
-- Solenthaler PCISPH
-- Claude code
+- [Solenthaler & Pajarola, Predictive-corrective incompressible SPH (2009)](https://doi.org/10.1145/1531326.1531346)
+- [Akinci et al., Versatile rigid-fluid coupling for incompressible SPH (2012)](https://doi.org/10.1145/2185520.2185558)
+- Claude Code

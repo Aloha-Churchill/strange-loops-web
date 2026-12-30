@@ -25,5 +25,6 @@ Something interesting was the sky. The LiDAR gets no returns from it, so there i
 Resources:
 
 - [Code on GitHub](https://github.com/3DVisionFS26/odin_gaussian_lic)
+- [Lang et al., Gaussian-LIC: Real-Time Photo-Realistic SLAM with Gaussian Splatting and LiDAR-Inertial-Camera Fusion (ICRA 2025)](https://doi.org/10.1109/ICRA55743.2025.11128712)
 - [Handheld scanner build](https://github.com/Willyzw/odin_handhold)
 - [CARLA simulator](https://carla.org/)

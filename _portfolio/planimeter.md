@@ -31,6 +31,6 @@ After making the video, which as you can imagine became a HUGE hit on the YouTub
 
 Resources:
 
-- ETHeritage
+- [ETHeritage](https://etheritage.ethz.ch/)
 - Special thank you to Dorothea Zimmermann
 - [How Planimeters Work (PDF)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2024/04/HowPlanimetersWork-WabashCollege.pdf)

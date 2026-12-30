@@ -11,7 +11,7 @@ title: About
 </style>
 <figure class="about-photo">
   <img src="{{ '/assets/img/about/aloha.webp' | relative_url }}" alt="Aloha standing next to a large bronze sculpture of a banana wearing roller skates, in a park on a sunny day." width="720" height="960">
-  <figcaption>Me next to a statue (important: the statue is the one with roller blades)</figcaption>
+  <figcaption>Me next to a statue (note: the statue is the one with roller blades)</figcaption>
 </figure>
 
 Hello 🐣 and welcome to Strange Loops. You may have arrived here after clicking on a link, or maybe even a few. If time permits, let this site be a pit-stop on your adventures through the internet.
