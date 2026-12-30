@@ -37,10 +37,11 @@ To try this myself, I modeled a wheel in Onshape whose paddles can be put in at 
 
 Resources:
 
-- [YouTube video](https://www.youtube.com/watch?v=OPfjoAQxvcQ)
+- [Poncelet water wheel (YouTube)](https://www.youtube.com/watch?v=OPfjoAQxvcQ)
 - [Water wheel efficiencies (Wikipedia)](https://en.wikipedia.org/wiki/Water_wheel)
 - [Müller & Kauppert, Performance characteristics of water wheels (2004)](https://doi.org/10.1080/00221686.2004.9641215)
 - [Poncelet wheel (Wikipedia)](https://en.wikipedia.org/wiki/Poncelet_wheel)
 - [Poncelet wheel (Waterwheel Factory)](https://waterwheelfactory.com/poncelet.html)
 - [Pelton wheel (Wikipedia)](https://en.wikipedia.org/wiki/Pelton_wheel)
+- [The turbines in the Kölnbrein Dam (YouTube)](https://www.youtube.com/watch?v=DbvgK3PrSWw)
 - [Pelton turbine efficiency (Energies, MDPI, 2023)](https://mdpi-res.com/d_attachment/energies/energies-16-07591/article_deploy/energies-16-07591.pdf?version=1700044139)
