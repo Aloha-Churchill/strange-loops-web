@@ -1,0 +1,93 @@
+# Work, education and classes on the Portfolio page.
+# Projects are not here: each one is its own file in _portfolio/ (see the comment at the top of portfolio.html).
+
+# Work, newest first. `links` is optional.
+work:
+  - when: Jun 2026 to present
+    role: Software Developer
+    org: OPENGIS.ch
+    points:
+      - Integrating a large language model assistant into KADAS, an open source mapping application, in C++ and Python
+      - QGIS core contributor, in C++
+    links:
+      - name: KADAS
+        url: https://github.com/kadas-albireo/kadas-albireo2
+      - name: KADAS GeoAgent
+        url: https://github.com/kadas-albireo/GeoAgent
+      - name: QGIS contribution
+        url: https://github.com/qgis/QGIS/pull/66833
+
+  - when: Mar 2024 to May 2025
+    role: Software and Integrations Engineer
+    org: Shotover Systems
+    points:
+      - Developed aerial mapping and mission management software in C++20 for Windows and Linux
+      - Traveled internationally to integrate camera gimbals on aircraft, give demos and train operators
+      - Wrote hardware drivers and user interfaces for custom installations
+      - Integrated an RTK GPS solution into a custom inertial navigation system
+
+  - when: Jul 2023 to Mar 2024
+    role: Software Engineer
+    org: Trimble
+    points:
+      - Developed the image processing pipeline for an autonomous soil compactor, accelerated with NVIDIA tools
+      - Integrated and benchmarked a custom machine learning model
+
+  - when: May to Aug 2022
+    role: Embedded Systems Intern
+    org: Seagate Technology
+    points:
+      - Automated input/output, power cycle and environment tests for data storage units
+
+  - when: Summer 2022
+    role: Google Summer of Code contributor
+    org: GNSS-SDR
+    points:
+      - Added the BeiDou B2a satellite signal to an open source satellite navigation receiver, in C++
+    links:
+      - name: Pull request
+        url: https://github.com/gnss-sdr/gnss-sdr/pull/638
+
+  - when: Jan 2021 to May 2023
+    role: Teaching Assistant
+    org: University of Colorado Boulder
+    points:
+      - Computer Systems, Operating Systems and Network Systems
+
+education:
+  - when: Sep 2025 to present
+    degree: MSc Computer Science, ETH Zurich
+    points:
+      - "Major: Visual and Interactive Computing. Minor: Machine Learning"
+      - Finalist, Computer Graphics rendering competition, 2025
+  - when: Aug 2020 to May 2023
+    degree: BS Computer Science, minor in Applied Mathematics, University of Colorado Boulder
+    points:
+      - Magna cum laude with honors, class commencement speaker
+      - Colorado Mathematics Award, Sewell Scholarship, Engineering Merit Scholarship
+
+classes:
+  - term: Autumn 2026
+    note: in progress
+    courses:
+      - Semester project (Way of Water)
+      - Physically Based Simulation in Computer Graphics
+      - Probabilistic Artificial Intelligence
+      - Large-Scale AI Engineering
+      - Artificial Intelligence in Education
+      - Information Security Lab
+  - term: Spring 2026
+    courses:
+      - Digital Humans
+      - 3D Vision
+      - Artificial Intelligence for Digital Characters
+      - Advanced Methods in Computer Graphics
+      - Advanced Systems Lab
+      - Design in Educational Technology
+      - Mobile Health and Activity Monitoring
+      - Philosophy of Language and Computation I
+  - term: Autumn 2025
+    courses:
+      - Computer Graphics
+      - Mixed Reality
+      - Global History of Urban Design I

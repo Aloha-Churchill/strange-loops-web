@@ -1,0 +1,56 @@
+---
+layout: page
+title: Projects
+subtitle: git check it outttt
+permalink: /portfolio/
+full-width: true
+css:
+  - "/assets/css/portfolio.css"
+---
+<div class="pf-page">
+
+
+{% comment %}
+  Projects live in _portfolio/, one file each. Front matter: title, kind (school or personal),
+  where (eth, cu or personal; not shown), sort_date (YYYY-MM-DD, newest first), when, summary (not shown anywhere right now), and optionally image or image_url, card_image (a different picture for the card),
+  alt, caption, video, poster, video_caption, with, tools, links. The text below the front matter is the
+  project page.
+{% endcomment %}
+{% assign all = site.portfolio | sort: "sort_date" | reverse %}
+<div class="pf-filter" role="group" aria-label="Filter projects">
+  <button type="button" data-kind="all" aria-pressed="true">All</button>
+  <button type="button" data-kind="personal" aria-pressed="false">Personal</button>
+  <button type="button" data-kind="school" aria-pressed="false">School</button>
+</div>
+<ul class="pf-cards" role="list">
+  {% for p in all %}
+  <li class="pf-card" data-kind="{{ p.kind }}">
+    {% assign card_img = p.card_image | default: p.image %}
+    <div class="pf-card-media{% unless card_img or p.image_url %} pf-card-media-empty{% endunless %}">
+      {% if p.image_url %}<img src="{{ p.image_url }}" alt="" loading="lazy" decoding="async">
+      {% elsif card_img %}<img src="{{ '/assets/img/portfolio/' | append: card_img | relative_url }}" alt="" loading="lazy" decoding="async">
+      {% else %}<span aria-hidden="true">{{ p.tools }}</span>{% endif %}
+    </div>
+    <div class="pf-card-text">
+      <span class="pf-kind pf-kind-{{ p.kind }}">{% case p.kind %}{% when 'school' %}School project{% when 'personal' %}Personal project{% endcase %}</span>
+      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+      <p class="pf-card-when">{{ p.when }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.pf-filter button');
+    var cards = document.querySelectorAll('.pf-card');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var kind = b.dataset.kind;
+        buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+        cards.forEach(function (c) { c.hidden = kind !== 'all' && c.dataset.kind !== kind; });
+      });
+    });
+  })();
+</script>
+
+</div>

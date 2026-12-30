@@ -1,0 +1,41 @@
+---
+layout: page
+---
+{% assign p = page %}
+<div class="pf-item">
+  <p class="pf-item-meta">
+    <span class="pf-kind pf-kind-{{ p.kind }}">{% case p.kind %}{% when 'school' %}School project{% when 'personal' %}Personal project{% when 'competition' %}Competition{% endcase %}</span>
+    <span class="pf-when">{{ p.when }}</span>
+  </p>
+
+  {% if p.image or p.image_url %}
+  <figure>
+    <img src="{% if p.image_url %}{{ p.image_url }}{% else %}{{ '/assets/img/portfolio/' | append: p.image | relative_url }}{% endif %}" alt="{{ p.alt | escape }}" decoding="async">
+    {% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="pf-item-body">{{ content }}</div>
+
+  {% if p.video %}
+  <figure>
+    <video src="{{ '/assets/img/portfolio/' | append: p.video | relative_url }}" poster="{{ '/assets/img/portfolio/' | append: p.poster | relative_url }}" muted loop playsinline controls preload="none"></video>
+    {% if p.video_caption %}<figcaption>{{ p.video_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  {% if p.with or p.tools %}
+  <dl class="pf-facts">
+    {% if p.with %}<dt>Who</dt><dd>{{ p.with }}</dd>{% endif %}
+    {% if p.tools %}<dt>Made with</dt><dd>{{ p.tools }}</dd>{% endif %}
+  </dl>
+  {% endif %}
+
+  {% if p.links %}
+  <p class="pf-links">
+    {% for l in p.links %}{% assign first = l.url | slice: 0 %}<a href="{% if first == '/' %}{{ l.url | relative_url }}{% else %}{{ l.url }}{% endif %}">{{ l.name }}</a>{% endfor %}
+  </p>
+  {% endif %}
+
+  <p class="pf-back"><a href="{{ '/portfolio/' | relative_url }}">&larr; All projects</a></p>
+</div>

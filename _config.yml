@@ -26,7 +26,7 @@ author: Aloha Churchill
 
 navbar-links:
   Blog: "blog"
-  Projects: "projects"
+  Projects: "portfolio"
   About: "aboutme"
   Exciting loops: "excitingloops"
 
@@ -241,6 +241,9 @@ collections:
   projects:
     output: true
     permalink: /:collection/:path/
+  portfolio:
+    output: true
+    permalink: /portfolio/:path/
 
 # Default YAML values (more information on Jekyll's site). Add project values here
 defaults:
@@ -258,6 +261,13 @@ defaults:
       type: "projects"
     values:
       layout: "post"
+  -
+    scope:
+      path: ""
+      type: "portfolio"
+    values:
+      layout: "portfolio_item"
+      css: ["/assets/css/portfolio.css"]
   -
     scope:
       path: "" # any file that's not a post will be a "page" layout by default
