@@ -16,7 +16,7 @@ Our team of two extended the Nori ray tracer for the Computer Graphics course at
 
 We added a Disney BSDF with roughness, anisotropic, clearcoat and metallic parameters, and an iridescence BSDF. The camera model is realistic, with a fisheye lens, vignetting and focus. We also added environment mapping, images as textures and the Henyey-Greenstein phase function for scattering in volumes.
 
-Most of the infrastructure work went into heterogeneous volumetric media. The volumes are stored as OpenVDB grids. Getting OpenVDB into Nori meant moving its dependencies to vcpkg, OpenEXR included. It also meant rewriting the BVH, which had depended on TBB. We checked the volumes by rendering the same bunny in Nori and in Mitsuba. Glowing volumes read a temperature grid from the VDB file. A blackbody function turns each temperature into a color, and the integrator adds that emission at each point it queries. An extra per-channel luminance scale turns the brightness up or down.
+The volumes are stored as OpenVDB grids. Getting OpenVDB into Nori meant moving its dependencies to vcpkg, OpenEXR included. It also meant rewriting the BVH, which had depended on TBB. We checked the volumes by rendering the same bunny in Nori and in Mitsuba. Glowing volumes read a temperature grid from the VDB file. A blackbody function turns each temperature into a color, and the integrator adds that emission at each point it queries. An extra per-channel luminance scale turns the brightness up or down.
 
 The final image is 4K at 512 samples per pixel and took about 40 minutes to render. We tonemapped it from ACEScg to sRGB with oiiotool and tripled the brightness.
 
