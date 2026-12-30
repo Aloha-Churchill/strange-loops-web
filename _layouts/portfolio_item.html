@@ -24,9 +24,10 @@ layout: page
   </figure>
   {% endif %}
 
-  {% if p.with or p.tools %}
+  {% if p.with or p.supervisors or p.tools %}
   <dl class="pf-facts">
     {% if p.with %}<dt>Teammates</dt><dd>{{ p.with }}</dd>{% endif %}
+    {% if p.supervisors %}<dt>Supervisors</dt><dd>{{ p.supervisors }}</dd>{% endif %}
     {% if p.tools %}<dt>Made with</dt><dd>{{ p.tools }}</dd>{% endif %}
   </dl>
   {% endif %}
