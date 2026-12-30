@@ -13,6 +13,6 @@ links:
   url: /projects/2023-10-01-apollonian/
 ---
 
-A fractal made by filling the gaps between touching circles with more circles, extended to spheres.
+Apollonian gasket in 3D.
 
 [Blog post]({{ '/posts/2023-09-27-apollonian-gasket/' | relative_url }})
