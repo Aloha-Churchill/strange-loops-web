@@ -16,4 +16,4 @@ links:
   url: https://github.com/Aloha-Churchill/wamr-roboteq-motor-controller
 ---
 
-A robot that drives itself around a warehouse.
+Our team worked on building an autonomous warehouse robot that used SLAM to navigate around a traffic and road security equipment warehouse to deliver components to different parts of the building.
