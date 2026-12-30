@@ -6,7 +6,7 @@ sort_date: "2026-02-03"
 when: Advanced Systems Lab, spring 2026
 summary: "Making a pedestrian crowd simulation run as fast as possible on a single CPU core."
 card_image: crowd-simulation-card.webp
-with: With Alexander Bertrand, Magdalena Heeg and Oscar Jauffret
+with: Alexander Bertrand, Magdalena Heeg and Oscar Jauffret
 tools: "C++, AVX-512"
 ---
 

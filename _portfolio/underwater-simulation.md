@@ -10,7 +10,7 @@ alt: A blue fish swims along a sandy canyon floor between rock walls, with kelp 
 video: underwater-fish.mp4
 poster: underwater-fish-poster.webp
 video_caption: The final render. The fish swims through the canyon and the kelp moves in the water it pushes.
-with: With Alexander Bertrand, Oscar Jauffret and Niels Niederwieser
+with: Alexander Bertrand, Oscar Jauffret and Niels Niederwieser
 tools: C++, CUDA, Blender
 math: true
 ---

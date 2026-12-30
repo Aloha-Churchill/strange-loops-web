@@ -8,7 +8,7 @@ summary: Putting 3D people in the right spot in the room using smart glasses and
 image: human-reconstruction.webp
 alt: Three groups of overlapping 3D body models in white, blue and green.
 caption: 'White: the true pose. Blue: the starting estimate. Green: our result.'
-with: With Konstantin Lucny and Simon Wadsack, supervised by Zinuo You
+with: Konstantin Lucny and Simon Wadsack, supervised by Zinuo You
 tools: Python, PyTorch
 links:
 - name: Code

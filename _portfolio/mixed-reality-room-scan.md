@@ -8,7 +8,7 @@ summary: Scan a room with a headset, then point at an object to cut it out and m
 image: mixed-reality-scan.webp
 alt: A 3D point-cloud scan of an apartment seen from above, with several rooms and their furniture, on a black background.
 caption: A scan of an apartment built by our SLAM pipeline, from the midterm presentation.
-with: Group project
+with: Darius Lehmann, Trygve Eriksen and Johan Allberg
 tools: Unity, Meta Quest 3, ROS 2, MASt3R-SLAM, SAM 2
 ---
 

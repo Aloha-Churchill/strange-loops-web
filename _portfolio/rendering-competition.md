@@ -8,7 +8,7 @@ summary: A city built out of a circuit board, rendered with our own ray tracer. 
 image: circuit-city.webp
 alt: A night city made of circuit parts. LED towers, glowing orange board traces, a red ring coil and a heat sink, with an orange sunset behind.
 caption: Circuit City, rendered with our extended ray tracer.
-with: With a project partner
+with: Sacha Marchon
 tools: C++, Nori, Blender
 ---
 

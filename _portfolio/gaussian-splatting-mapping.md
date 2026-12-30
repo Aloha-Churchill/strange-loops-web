@@ -9,7 +9,7 @@ image: gaussian-splatting-poster.webp
 card_image: gaussian-splatting-card.webp
 alt: "Our project poster: Evaluation and Integration of Real-Time Photo-Realistic SLAM with Gaussian Splatting and LiDAR-Inertial-Camera Fusion."
 caption: Our project poster, with the architecture, implementation, evaluation and a comparison of ground truth and rendered frames.
-with: With Darius Lehmann, Christian Thiago Peterhans and Nicolas Steck
+with: Darius Lehmann, Christian Thiago Peterhans and Nicolas Steck
 tools: C++, CUDA, ROS 2, TensorRT
 links:
 - name: Code
