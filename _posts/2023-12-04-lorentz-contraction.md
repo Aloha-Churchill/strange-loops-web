@@ -1,7 +1,6 @@
 ---
 layout: post
 title: Lorentz Contraction
-subtitle: hmmmmmmmmmmmmmmmmm hmmmm  
 tags: [physics, math]
 ---
 

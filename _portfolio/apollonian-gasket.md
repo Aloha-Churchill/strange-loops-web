@@ -5,7 +5,7 @@ where: personal
 sort_date: "2023-10-01"
 when: October 2023
 summary: A fractal of touching circles, extended to spheres.
-image: ../apollonian/3d.webp
+image: apollonian-gasket-3d.webp
 alt: White wireframe spheres packed inside a larger red wireframe sphere.
 tools: JavaScript, Three.js
 links:

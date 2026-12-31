@@ -5,11 +5,11 @@ where: personal
 sort_date: "2024-02-01"
 when: February 2024
 summary: A paper boat modeled in Onshape, then floated on shader ripples with firefly lights in Three.js.
-image: ../etheral_boat/second_attempt_onshape.webp
+image: ethereal-boat-onshape.webp
 alt: A folded paper boat modeled in Onshape, shown with the front, top and right planes.
 caption: "The boat in Onshape"
-video: ../etheral_boat/boat_mp4.mp4
-poster: ../etheral_boat/boat-poster.webp
+video: ethereal-boat.mp4
+poster: ethereal-boat-poster.webp
 video_caption: The finished scene in the browser, with ripples under the boat and small lights drifting around it.
 tools: Onshape, Three.js, GLSL shaders, JavaScript
 links:

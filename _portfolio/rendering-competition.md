@@ -17,16 +17,12 @@ links:
 
 Computer graphics was one of my favorite courses this semester. Throughout the course, we built out different features of a basic ray tracer (called Nori, like the seaweed!) and the end project was to choose a set of features to add on and then render a creative scene that fit a certain theme. The theme this year was "Out of Proportion". 
 
-My teammate and I decided to build a "Circuit City" for our project. 
+My teammate and I decided to build a "Circuit City" for our project. We split up the work and my teammate worked on adding an iridescence BSDF, dielectric effect, and realistic camera model that supported multiple different lenses and options like fisheye, vignetting, and parameterizing focus. I worked on the Blender modeling, Disney BSDF (clearcoat, anisotropic, metallic, ...), environment mapping, and supporting hetereogeneous volumetric media. The rendering competition was streamed on YouTube and linked below for more information on how the scene was created!
 
-
-It is a city at dusk built out of electronics. LEDs are the lit windows and board traces are the glowing streets, with a coil and a heat sink among the buildings. The scene was modeled in Blender. It was a finalist in the course’s 2025 rendering competition.
-
-We added a Disney BSDF with roughness, anisotropic, clearcoat and metallic parameters, and an iridescence BSDF. The camera model is realistic, with a fisheye lens, vignetting and focus. We also added environment mapping, images as textures and the Henyey-Greenstein phase function for scattering in volumes.
-
-The volumes are stored as OpenVDB grids [[2]](#ref-2). Getting OpenVDB into Nori meant moving its dependencies to vcpkg, OpenEXR included. It also meant rewriting the BVH, which had depended on TBB. We checked the volumes by rendering the same bunny in Nori and in Mitsuba [[3]](#ref-3). Glowing volumes read a temperature grid from the VDB file. A blackbody function turns each temperature into a color, and the integrator adds that emission at each point it queries. An extra per-channel luminance scale turns the brightness up or down.
-
-The final image is 4K at 512 samples per pixel and took about 40 minutes to render. We tonemapped it from ACEScg to sRGB with oiiotool and tripled the brightness.
+<figure>
+  <img src="{{ '/assets/img/portfolio/circuit-city-poster.webp' | relative_url }}" alt="Our competition poster on a black background. On the left, a story in colourful monospace text about electrons who got bored of flat motherboards and built Circuit City. On the right, the render of the city, and below it a list of the features we added to Nori, signed Aloha Churchill and Sacha Marchon." loading="lazy" decoding="async">
+  <figcaption>Our preview poster for the rendering competition, with the story of Circuit City and the features we added to Nori.</figcaption>
+</figure>
 
 References:
 
