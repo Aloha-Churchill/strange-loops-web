@@ -24,14 +24,14 @@ I’ve been enjoying experimenting with Claude artifacts and asked it to design 
 
 <figure class="pf-medium">
   <img src="{{ '/assets/img/portfolio/lantern-studio.webp' | relative_url }}" alt="The lantern panel studio. On the left, one triangular panel to scale with rings of round holes. On the right, the whole icosahedron lantern lit from inside. Below, the stats: 55 holes, smallest hole 3.4 mm, largest 8.5 mm, narrowest bridge 3.2 mm, 14 percent open area." loading="lazy" decoding="async">
-  <figcaption>The panel studio built with Claude: one panel to scale, the lantern in 3D and the cutting numbers.</figcaption>
+  <figcaption>The panel studio built with Claude</figcaption>
 </figure>
 
 Before settling on dots, I compared five patterns: a Sierpinski triangle, a geodesic grid, halftone dots, Voronoi cells and concentric rings, each checked for how much light gets through and how thin the wood gets.
 
 <figure>
   <img src="{{ '/assets/img/portfolio/lantern-patterns.webp' | relative_url }}" alt="Five triangular panel patterns side by side, each labelled with its open area and minimum bridge width, plus a cross-section of the edge showing the hidden bracket and a small glowing gap between panels." loading="lazy" decoding="async">
-  <figcaption>The five candidate patterns, with their open area and thinnest bridge, and a cross-section of how the bracket hides behind the border.</figcaption>
+  <figcaption>The five candidate patterns.</figcaption>
 </figure>
 
 The next step was to figure out how to attach the pieces. After brainstorming with a friend, it seemed that having internal supports which would be glued to two faces of the triangular pieces was a good option. Because this lantern was to be cut from 3mm plywood, I wasn't too worried about the small gaps that would be between each face. I then prompted Claude to create a "3D printing file for internal supports that are the same length as each side and do not cover the holes which the light should shine through". I also had Claude convert this into the Prusa Slicer (3D printing software) file type and it was able to do this in a jiffy.
