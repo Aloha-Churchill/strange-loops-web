@@ -10,9 +10,17 @@ alt: A night city made of circuit parts. LED towers, glowing orange board traces
 caption: Circuit City, rendered with our extended ray tracer.
 with: Sacha Marchon
 tools: C++, Nori, Blender
+links:
+  - name: Competition Stream
+    url: https://www.youtube.com/watch?v=t-LSzPpZh8o
 ---
 
-Our team of two extended the Nori ray tracer [[1]](#ref-1) for the Computer Graphics course at ETH and used it to render our own scene, Circuit City. It is a city at dusk built out of electronics. LEDs are the lit windows and board traces are the glowing streets, with a coil and a heat sink among the buildings. The scene was modeled in Blender. It was a finalist in the course’s 2025 rendering competition.
+Computer graphics was one of my favorite courses this semester. Throughout the course, we built out different features of a basic ray tracer (called Nori, like the seaweed!) and the end project was to choose a set of features to add on and then render a creative scene that fit a certain theme. The theme this year was "Out of Proportion". 
+
+My teammate and I decided to build a "Circuit City" for our project. 
+
+
+It is a city at dusk built out of electronics. LEDs are the lit windows and board traces are the glowing streets, with a coil and a heat sink among the buildings. The scene was modeled in Blender. It was a finalist in the course’s 2025 rendering competition.
 
 We added a Disney BSDF with roughness, anisotropic, clearcoat and metallic parameters, and an iridescence BSDF. The camera model is realistic, with a fisheye lens, vignetting and focus. We also added environment mapping, images as textures and the Henyey-Greenstein phase function for scattering in volumes.
 

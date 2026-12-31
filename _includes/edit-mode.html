@@ -33,6 +33,9 @@
     border: 2px solid #2F6F8F; border-radius: 4px; white-space: pre-wrap;
   }
   .edit-src.saved { border-color: #3f8f5a; }
+  .edit-src.unsaved { border-color: #9b2c2c; }
+  .edit-tools { margin: -0.6rem 0 1rem; }
+  .edit-tools button { padding: 0; border: 0; background: none; color: #2F6F8F; font: 600 0.85rem/1.4 'Open Sans', sans-serif; cursor: pointer; }
   .edit-del { display: flex; gap: 0.5rem; align-items: center; margin: -0.5rem 0 1rem; font: 0.9rem/1.4 'Open Sans', sans-serif; }
   .edit-del button { padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid #c9c2b2; background: #fff; color: #2B2A27; cursor: pointer; }
   .edit-del button.danger { background: #9b2c2c; border-color: #9b2c2c; color: #fff; }
@@ -45,7 +48,7 @@
   var toggle = document.getElementById('edit-toggle'), toast = document.getElementById('edit-toast');
   if (!root) { toggle.remove(); return; }
 
-  var timer, baseline = null, savedAny = false, pending = Promise.resolve();
+  var timer, lastSave = 0, pending = Promise.resolve();
   function say(msg, bad) {
     toast.textContent = msg;
     toast.className = 'show' + (bad ? ' bad' : '');
@@ -100,9 +103,22 @@
       el.style.display = 'none';
       el.after(box);
       box._block = el;
+      // "+ New paragraph below": a blank line in the source starts a new block.
+      var tools = document.createElement('div');
+      tools.className = 'edit-tools';
+      tools.innerHTML = '<button type="button">+ New paragraph below</button>';
+      tools.firstChild.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the box focused
+      tools.firstChild.addEventListener('click', function () {
+        box.value = box.value.replace(/\s+$/, '') + '\n\n';
+        grow(box);
+        box.focus();
+        box.setSelectionRange(box.value.length, box.value.length);
+      });
+      box.after(tools);
+      box._tools = tools;
       grow(box);
       box.focus();
-      box.addEventListener('input', function () { grow(box); if (box._bar) { box._bar.remove(); box._bar = null; } });
+      box.addEventListener('input', function () { grow(box); box.classList.remove('unsaved'); if (box._bar) { box._bar.remove(); box._bar = null; } });
       box.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { box.value = box.dataset.old; box.blur(); }
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); box.blur(); }
@@ -112,10 +128,11 @@
   }
 
   function save(box) {
-    var old = box.dataset.old, now = box.value;
+    // Trailing blank lines (e.g. an unused "New paragraph below") are dropped.
+    var old = box.dataset.old, now = box.value.replace(/(\s*\n)+\s*$/, '');
     if (now === old) {
       // Untouched (or cancelled) and never saved: show the rendered block again.
-      if (!box.classList.contains('saved')) { box._block.hidden = false; box._block.style.display = ''; box.remove(); }
+      if (!box.classList.contains('saved')) closeBox(box, true);
       return;
     }
     var del = !now.trim();
@@ -123,19 +140,27 @@
     // suppressed: the app's browser pane answers confirm() with Cancel unseen).
     if (del && !box._confirmed) { askDelete(box); return; }
     pending = post('/save', { path: SOURCE, start: +box.dataset.start, old: old, new: now }).then(function (res) {
+      if (res.ok) lastSave = Math.max(lastSave, res.savedAt);
       if (res.ok && del) {
-        box.remove();          // the rendered block stays hidden until the reload
-        savedAny = true;
+        closeBox(box, false);  // the rendered block stays hidden until the reload
         say('Deleted. "Done editing" shows the result.');
       } else if (res.ok) {
         box.dataset.old = now;
+        box.value = now;
         box.classList.add('saved');
-        savedAny = true;
         say('Saved. "Done editing" shows the result.');
       } else {
+        box.classList.add('unsaved');
         say('Not saved: ' + res.message, true);
       }
     });
+  }
+
+  function closeBox(box, showBlock) {
+    if (showBlock) { box._block.hidden = false; box._block.style.display = ''; }
+    if (box._bar) box._bar.remove();
+    box._tools.remove();
+    box.remove();
   }
 
   function askDelete(box) {
@@ -164,20 +189,23 @@
     toggle.textContent = on ? 'Done editing' : 'Edit text';
     if (on) {
       blocks().forEach(function (el) { el.setAttribute('data-editable', ''); });
-      // Remember the page as served, to tell when Jekyll has rebuilt it.
-      fetch(location.href).then(function (r) { return r.text(); }).then(function (t) { baseline = t; });
       return;
     }
     document.querySelectorAll('[data-editable]').forEach(function (el) { el.removeAttribute('data-editable'); });
-    if (!savedAny) {
-      document.querySelectorAll('.edit-src').forEach(function (b) { b._block.hidden = false; b._block.style.display = ''; if (b._bar) b._bar.remove(); b.remove(); });
+    if (!lastSave) {
+      document.querySelectorAll('.edit-src').forEach(function (b) { closeBox(b, true); });
       return;
     }
+    // Reload only once Jekyll has written a page newer than the last save.
+    // (Waiting for "any change" raced: with two saves, the reload could catch
+    // the build of the first one and show the older text.) Last-Modified has
+    // whole seconds, so require the second after the save.
     say('Waiting for Jekyll to rebuild...');
     var tries = 0;
     (function poll() {
-      fetch(location.href, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
-        if ((baseline !== null && t !== baseline) || ++tries > 30) location.reload();
+      fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        var built = Date.parse(r.headers.get('Last-Modified')) / 1000;
+        if (built >= Math.floor(lastSave) + 1 || ++tries > 40) location.reload();
         else setTimeout(poll, 500);
       }, function () { setTimeout(poll, 500); });
     })();
@@ -187,7 +215,20 @@
   toggle.addEventListener('click', function () {
     // Blur saves the open box; wait for that save before leaving edit mode.
     if (document.activeElement && document.activeElement.classList.contains('edit-src')) document.activeElement.blur();
-    pending.then(function () { setEditing(!document.body.classList.contains('editing')); });
+    pending.then(function () {
+      var editing = document.body.classList.contains('editing');
+      // Never throw away text that did not save.
+      var unsaved = Array.prototype.filter.call(document.querySelectorAll('.edit-src'), function (b) {
+        return b.value.replace(/(\s*\n)+\s*$/, '') !== b.dataset.old;
+      });
+      if (editing && unsaved.length) {
+        unsaved.forEach(function (b) { b.classList.add('unsaved'); });
+        unsaved[0].scrollIntoView({ block: 'center' });
+        say('A box (red border) has text that is not saved. Fix or copy it before leaving edit mode.', true);
+        return;
+      }
+      setEditing(!editing);
+    });
   });
 })();
 </script>

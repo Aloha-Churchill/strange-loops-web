@@ -36,7 +36,11 @@ $$
 \Delta t = \min\left(0.25\,\frac{h}{v_{max}},\; 0.25\sqrt{\frac{h}{a_{max}}},\; 1\,\text{ms}\right)
 $$
 
-A dam break with 12,000 particles blows up at one step per 16.7 ms frame. The particles move too far in a single step, compress by 25 to 72 percent and tunnel through the wall. The run stops at 1.4 seconds. With CFL substeps the compression stays at or below 1 percent within 3 passes of the correction loop. That is close to the 3.24 to 4.46 passes Solenthaler and Pajarola [[1]](#ref-1) report at timesteps of 0.6 to 1.3 ms.
+## Modeling the final scene
+
+My teammate trained a fish model to move to target waypoints with a PID controller. Basically the PID controller compares the current position against the active target and generates a command. This command is then transformed into a sine-wave CPG which integrates the phase down the fish spine and allows the fish to curve and deform with FEM stresses and move through the fluid.
+
+We modeled the final scene with free, online blender assets and the Blender MCP in Claude to build the scene and place the camera to track the fish. 
 
 The final canyon scene has 1.1 million fluid particles, 265,000 rock boundary particles, one fish and 60 kelp stalks, at 5.1 seconds per frame on one GPU.
 

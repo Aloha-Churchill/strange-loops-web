@@ -20,7 +20,7 @@ About a year and a half ago, my dad mentioned that he saw a planimeter at a flea
 
 [YouTube video](https://www.youtube.com/watch?v=TKLWQGGbFVg)
 
-[Simulation](https://aloha-churchill.github.io/planimeter-demo/planimeter.html). The simulation was built with the help of Claude Code.
+[Simulation](https://aloha-churchill.github.io/planimeter-demo/planimeter.html).
 
 After making the video, which as you can imagine became a HUGE hit on the YouTube algorithm, because up there with celebrity interviews, cute animal videos, and memes, is of course long explanations of deprecated mechanical calculation tools (nope ;)), I still wanted to see a real planimeter. After a bit of research, it turned out that archives at ETH through the ETHeritage [[1]](#ref-1) had some original Amsler planimeters manufactured in Switzerland! The ETHeritage staff was kind enough to let me and a couple of classmates test out these planimeters.
 

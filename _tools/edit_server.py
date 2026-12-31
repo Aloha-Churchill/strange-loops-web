@@ -19,6 +19,7 @@ import difflib
 import json
 import os
 import re
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
@@ -139,7 +140,8 @@ class Handler(BaseHTTPRequestHandler):
                 updated = replace_block(raw, int(body['start']), body['old'], body['new'])
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write(updated)
-                result = {'ok': True, 'message': 'Saved to ' + body['path']}
+                # savedAt lets the page wait for a Jekyll build newer than this save.
+                result = {'ok': True, 'message': 'Saved to ' + body['path'], 'savedAt': time.time()}
                 print('saved', body['path'])
         except Refused as e:
             result = {'ok': False, 'message': str(e)}
