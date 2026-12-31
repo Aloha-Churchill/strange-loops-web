@@ -43,5 +43,7 @@ common-js:
 
   {% include footer-scripts.html %}
 
+  {% if jekyll.environment == "development" %}{% include edit-mode.html %}{% endif %}
+
 </body>
 </html>
