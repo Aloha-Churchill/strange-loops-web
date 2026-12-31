@@ -9,7 +9,7 @@ layout: page
   </p>
 
   {% if p.image or p.image_url %}
-  {% comment %} Files live in assets/img/portfolio. Front matter may hold a bare file name or the full path Pages CMS writes, so keep only the file name. {% endcomment %}
+  {% comment %} Files live in assets/img/portfolio. Front matter may hold a bare file name or a full path, so keep only the file name. {% endcomment %}
   {% assign img = p.image | split: '/' | last %}
   <figure>
     <img src="{% if p.image_url %}{{ p.image_url }}{% else %}{{ '/assets/img/portfolio/' | append: img | relative_url }}{% endif %}" alt="{{ p.alt | escape }}" decoding="async">
@@ -31,7 +31,7 @@ layout: page
   <dl class="pf-facts">
     {% if p.with %}<dt>Teammates</dt><dd>{{ p.with }}</dd>{% endif %}
     {% if p.supervisors %}<dt>Supervisors</dt><dd>{{ p.supervisors }}</dd>{% endif %}
-    {% if p.tools %}<dt>Made with</dt><dd>{{ p.tools }}</dd>{% endif %}
+    {% if p.tools %}<dt>Made with</dt><dd class="pf-tags">{% assign tools = p.tools | split: "," %}{% for t in tools %}<span class="pf-tag">{{ t | strip }}</span>{% endfor %}</dd>{% endif %}
   </dl>
   {% endif %}
 

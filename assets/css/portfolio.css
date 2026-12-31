@@ -309,6 +309,18 @@ html[data-theme="dark"] .pf-note {
   margin: 0;
 }
 
+/* "Made with" as tags (the front matter stays a comma-separated string). */
+.pf-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pf-tag {
+  padding: 0.1rem 0.65rem;
+  border: 1px solid #d8d2c4;
+  border-radius: 999px;
+  background: #f4f1ea;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+html[data-theme="dark"] .pf-tag { background: #23262b; border-color: #3a3f46; }
+
 .pf-back {
   margin-top: 2.5rem;
 }

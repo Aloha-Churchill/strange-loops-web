@@ -25,7 +25,7 @@ css:
 <ul class="pf-cards" role="list">
   {% for p in all %}
   <li class="pf-card" data-kind="{{ p.kind }}">
-    {% assign card_img = p.card_image | default: p.image | split: '/' | last %}{% comment %} bare file name or a Pages CMS path {% endcomment %}
+    {% assign card_img = p.card_image | default: p.image | split: '/' | last %}{% comment %} bare file name or a full path {% endcomment %}
     <div class="pf-card-media{% unless card_img or p.image_url %} pf-card-media-empty{% endunless %}">
       {% if p.image_url %}<img src="{{ p.image_url }}" alt="" loading="lazy" decoding="async">
       {% elsif card_img %}<img src="{{ '/assets/img/portfolio/' | append: card_img | relative_url }}" alt="" loading="lazy" decoding="async">

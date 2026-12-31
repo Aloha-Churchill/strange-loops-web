@@ -8,7 +8,7 @@ summary: A plywood icosahedron lantern, designed with Claude, laser cut and held
 image: lantern-lasercut.webp
 alt: Inside a laser cutter, a row of triangular plywood panels with patterns of round holes has just been cut, with the laser head finishing the last panel.
 caption: The laser cutter finishing a row of lantern panels.
-tools: Claude, Python, SVG, laser cutting, 3D printing
+tools: Claude, Python, Laser Cutting, 3D Printing
 ---
 
 The Student Project House [[1]](#ref-1) at ETH is a great resource, and I thought it would be nice to try a few personal projects for the coming holiday season. There was a lantern festival, the “Lichterschwimmen”, that was coming up in Zurich, and I thought the idea of making a lantern would be fun.
@@ -41,11 +41,11 @@ The next step was to figure out how to attach the pieces. After brainstorming wi
   <figcaption>The brackets in PrusaSlicer.</figcaption>
 </figure>
 
-After 3D printing the supports, I got some glue that was supposed to be extra strong and could bind all types of material together. It turns out that I overestimated the drying strength and time of the glue that I had bought. Because each wooden piece is at an angle, it was quite a delicate job to balance the two wooden pieces with the bracket while it was drying. It became quickly apparent that this method was not going to work.
+After 3D printing the supports, I got some glue that was supposed to be extra strong and could bind all types of material together. It turns out that I overestimated the strength of this glue. Because each wooden piece is attached to the internal bracket at an angle, it was quite a delicate job to balance the two wooden pieces with the bracket while it was drying. It became quickly apparent that this method was not going to work.
 
 This project is on hold for the time being. I think hinges with small screws might be the best way to go here. After 19 are put in, I believe the structural stability will be sufficient. Because they are equilateral triangles, this also allows for the possibility of making miniature tetrahedron lanterns, maybe for an ornament or something like this.
 
-It is just astonishing how efficient and effective AI tools have become. I quite enjoyed using Claude for this project, as it sped up the timeline considerably and made it easy to configure and adapt the project. At the time of writing this, the Claude 3D build feature was just released, and on an initial trial, I am absolutely stunned by its capabilities for mechanical design and excited to test and design with this new tool more.
+It is astonishing how efficient and effective AI tools have become. I quite enjoyed using Claude for this project, as it sped up the timeline considerably and made it easy to configure and adapt the project. At the time of writing this, the Claude 3D build feature was just released, and on an initial trial, I am absolutely stunned by its capabilities for mechanical design and excited to test and design with this new tool more.
 
 References:
 
