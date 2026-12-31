@@ -14,3 +14,6 @@ Gemfile.lock
 beautiful-jekyll-theme-*.gem
 _unoptimized_backup/
 .jekyll-metadata
+
+# Python
+__pycache__/
