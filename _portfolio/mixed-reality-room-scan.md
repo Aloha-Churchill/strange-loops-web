@@ -1,9 +1,9 @@
 ---
-title: "Scan a room and pick up its objects in virtual reality"
+title: "Real-Time 3D Reconstruction and Interactive Segmentation in Virtual Reality"
 kind: school
 where: eth
 sort_date: "2025-09-02"
-when: Mixed Reality, autumn 2025
+when: Mixed Reality, Autumn 2025
 summary: Scan a room with a headset, then point at an object to cut it out and move it by hand.
 image: mixed-reality-scan.webp
 alt: A 3D point-cloud scan of an apartment seen from above, with several rooms and their furniture, on a black background.

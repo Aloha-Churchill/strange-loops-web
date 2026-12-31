@@ -1,13 +1,13 @@
 ---
-title: "Orbit.js: The three body problem"
+title: "Orbit.js: The Three Body Problem"
 kind: personal
 where: personal
 sort_date: "2023-11-01"
 when: November 2023
 summary: Small Three.js toys for orbits. Drop planets and satellites and watch gravity pull them around, or generate a whole galaxy.
-image: orbit-galaxy.webp
-alt: Three green planets in the middle of a burst of hundreds of small pink, orange and yellow satellites flying outward on a black background.
-caption: The galaxy generator a few seconds in, with six planets and 1,000 satellites. Some planets are hidden behind others.
+image: orbit-three-body.webp
+alt: Three bodies, red, green and blue, each trailing a curved path as they orbit one another on a black background.
+caption: Three body problem.
 tools: Three.js, JavaScript, dat.GUI
 links:
 - name: Code
@@ -15,44 +15,4 @@ links:
 math: true
 ---
 
-This project is an orbit simulator coded in JavaScript using the Three.js library, exploring concepts like centripetal force, gravitational force, and hashing functions. Without further delay, let’s go for a spin.
-
-**Centripetal force fundamentals.** To begin exploring centripetal force, it’s helpful to first understand the origins of its equations. Centripetal force is typically represented by the formula F_c = m × v²/r. This makes intuitive sense: if an object moves rapidly, a greater force is needed to maintain its curved path. Conversely, if the radius of the curve is large, the required force diminishes. In an extreme scenario, an infinitely large radius implies no curvature at all. Implementing this concept in a coding environment was quite straightforward, or perhaps “curved-forward.”
-
-Let’s delve into the derivation of this formula. Newton’s law states F = ma, and we’ll take his word on this one. From this, we deduce F_c = mv²/r, suggesting that acceleration is represented as v²/r. Now, acceleration is defined as Δv/Δt. When we sketch this out, we can approximate Δv as v sin(Δθ) using a triangle. For small values of θ, sin(Δθ) is approximated by Δθ itself, thanks to the sin function’s linear behavior near zero. By dividing everything by Δt, Δθ/Δt becomes the angular velocity, which is also v/r. Therefore, we conclude acceleration equals v²/r.
-
-**Visualizing centripetal force with Three.js.** Three.js is a great tool for creating 3D visuals. Its user-friendly features, like orbit controls and a GUI plugin, enhance interactivity, which is perfect for our purposes. The first task was to develop a straightforward visualizer for circular motion, to clearly see how velocity and radius influence centripetal force. The scene has a ball and two vectors, one to represent the ball’s velocity and the other for centripetal force, plus a line from the center to the ball to visualize its circular motion.
-
-During each animation frame, the ball must move around the circle based on its specified velocity and radius. Given a radius, we can calculate the x, y position of the ball based on the current angle, which can be calculated by converting the linear velocity to angular velocity and multiplying by the timestep. When the velocity increases, the force required also increases. Conversely, increasing the radius results in a decrease in force. So this looks ok, and apparently to our cat, looks like an evil that he needs to protect us from.
-
-**Gravitational force: starting to build out our universe.** Now that we’ve got the basic motion established, let’s explore how gravitational force can act as the centripetal force in a planet-satellite system. Picture the planet as the center of our circle and the satellite as the object in orbit. The gravitational force equation is F_g = GMm/r². The r² term can seem baffling at first, but it makes sense when you consider the geometry involved. Imagine gravity’s force evenly spreading out to every point at a radius r. In a 2D world, this force would need to cover a circle’s circumference, which is 2πr. In 3D space, the force covers the surface area of a sphere, which is 4πr², hence the r² term.
-
-As an interesting digression, consider how gravity would behave in higher dimensions. With increasing dimensions, gravitational force would become exceedingly weak even at small radii. This might seem to imply that gravity has a vast surface area to influence, but intriguingly, the surface area of an [n-dimensional sphere](https://en.wikipedia.org/wiki/N-sphere) approaches zero as n approaches infinity, due to the diminishing coefficient of the radius term.
-
-To zest things up, we’ll add more planets to the mix, which rapidly complicates the scenario. The challenge here is calculating the motion of all three objects, considering they each exert gravitational pull on the others. This looks like a straightforward task, but it turns out to be known as the “[three-body problem](https://en.wikipedia.org/wiki/Three-body_problem).” To simplify our model, we make a key assumption: the satellite has zero mass. This means the resulting force on the satellite is simply the sum of the gravitational forces exerted by each planet in the scene.
-
-**Adding planets and satellites.** The first coding challenge arose immediately: enabling users to add planets and satellites to the scene. For this, Three.js’s nifty raycaster comes in handy. It detects the intersection of a ray with a plane and can check for objects in the path of the intersection, useful for selecting or placing objects. Initially, the plane was static, limiting sphere placement to one plane. This was problematic when users tried to pan around the scene to create objects in different areas. The solution was to position the plane orthogonally to the camera, at a distance of 10 units away. This doesn’t seem like the most elegant solution, and I’d be curious about suggestions of how to remedy this. However, the hack worked sufficiently well to proceed.
-
-During each update, the script cycles through all the planets, calculating their gravitational influence. We then use this force, along with the timestep, to update the satellite’s velocity and, subsequently, its position. In this setup, the planets are static, anchoring the motion of the satellites. To add more depth and interactivity, users can impart velocity to the satellite by dragging on the planet. Moreover, to add a layer of realism, if the satellite gets too close to a planet, indicating a collision, the satellite is removed from the scene.
-
-Each collision also has a chance either to add to the planet mass or to decrease the mass of the planet, and the planet’s color represents its current mass. They’re small changes, but add a layer of unpredictability to our universe. I was playing with the idea of making the probability to gain the satellite mass upon collision increase according to the size of the planet. In this sense, larger planets would be more likely to retain the mass and smaller less likely. To implement this, the probability was based on a sigmoid curve taking into account the current mass and original mass. Ultimately, it seemed too unfair for the larger planets to be retaining that much mass, so it went back to the 50/50 split.
-
-**The galaxy generator.** At this point, the interactive simulation was ok and all, but it needed something more visually mesmerizing. To start, I picked what sounded like a groovy name: galaxyGenerator. This time, instead of the user adding in planets and satellites one at a time, the simulation is non-interactive and generates a bunch of planets and satellites randomly around 3D space. To spice things up, the satellites were given a random initial velocity. To continue to season the JavaScript dish, a fellow coder gave me the idea that if the planet lost mass in the collision, the existing satellite should bounce off the planet and an additional satellite should be spawned. This made the simulation look quite a bit cooler, and added in the effect of planets “exploding”. The satellites drift around like fireflies. One friend said that it looked like “flies swarming to a picnic.” I guess this was a picnic of spherical foods. Makes me think that it would be fun to have a geometrically themed picnic someday.
-
-**The spatial map optimization and Cantor’s pairing function.** Inspired by an excellent [video on fluid simulation](https://www.youtube.com/watch?v=rSKMYc1CQHE), the next experiment was a spatial map to optimize the orbit simulation code. Admittedly, this was more of an on-the-fly decision than a pre-planned strategy. Imagine our scene filled with various points, which in our case represent planets and satellites. We start by dividing this scene into a grid, assigning each point to a specific cell in this grid. Instead of recording the row and column of each cell, we employ a hash function. This function transforms the row and column information into a single value. We then sort our data structure of points and their corresponding cell hashes by the hash values. By sorting the data by hash, we can quickly identify which points are neighbors. Instead of looping through all of the planets to calculate the force applied to the satellite, we could use the spatial map to only apply the force of gravity from planets in the same cell or a neighboring cell.
-
-This idea can easily be extended to three dimensions. To calculate the hash for each cell, we now take three numbers, let’s say (i, j, k), and hash it to a single number. We need the hash function to be injective, which is a nice fancy way for saying that each unique (i, j, k) tuple maps to a unique value. While browsing the web for hash functions, I came upon Cantor’s pairing function, which sounded mystical and fun. Cantor is renowned for his work in mathematics, particularly his theories about different magnitudes of infinity. He distinguished between countable and uncountable infinities: countable ones, like the set of natural numbers, can be matched one-to-one with the natural numbers, while uncountable sets, like the set of real numbers, cannot. The Cantor pairing function is a clever way to give each pair of natural numbers a unique single natural number.
-
-$$
-\text{Cantor}(x, y) = \tfrac{1}{2}(x + y)(x + y + 1) + y
-$$
-
-Some of this formula may look oddly familiar. The sum of the first n natural numbers is given by the famous formula n(n+1)/2. Here, if we say that x + y = n, then we see that this formula is embedded in the Cantor pairing function. Essentially, the Cantor pairing function calculates the triangle number, or the sum of natural numbers up until x + y. Because each pair must be unique, an offset of +y is added in the formula. This idea translates beautifully into higher dimensions. We can simply apply the recursion to a tuple like (i, j, k) by first taking the Cantor function of the first two numbers, and then taking the Cantor function of the result of that calculation and the last number. This guarantees a unique natural number for each tuple.
-
-In the simulator, there were some immediate concerns. First, how large should each cell be? Second, and more pressing, the space wasn’t obviously discrete. The satellites and planets were all initialized to be within a 10 × 10 × 10 cube, but could fly out of bounds. Given that the number of meshes wasn’t large enough to cause significant issues, I ultimately decided to discard this optimization approach. However, a friend made an interesting suggestion: to monitor the update rate for each frame and adjust the grid size dynamically based on that.
-
-**Conclusions.** There could be other cool additions for enhancing the simulator. One idea is transforming it into a multiplayer game where players control planets vying to accumulate the most mass, directing satellites as strategic tools. Another possibility could be exploring further optimizations, or smoothing the growth of planets upon collisions. Working with Three.js and revisiting physics concepts has been an enjoyable experience. Coding is nearly never a straightforward process, and it’s always surprising to see which parts take up an unexpected amount of time or thought, even if the solutions turn out to be pretty simple upon reflection.
-
-Resources:
-
-- [orbit-js on GitHub](https://github.com/Aloha-Churchill/orbit-js)
+[YouTube video](https://youtu.be/gxfUVuAI0CQ)

@@ -1,9 +1,9 @@
 ---
-title: "Physically-based simulation of an underwater scene."
+title: "Two-Way Coupled PCISPH Fluid & Deformable FEM"
 kind: school
 where: eth
 sort_date: "2026-09-01"
-when: Physically Based Simulation, autumn 2026
+when: Physically Based Simulation, Autumn 2026
 summary: A fish, swaying kelp and 1.1 million water particles that push on each other.
 image: underwater-fish-poster.webp
 alt: A blue fish swims along a sandy canyon floor between rock walls, with kelp on both sides.
@@ -17,11 +17,11 @@ math: true
 
 Our team of four built an underwater scene for the Physically Based Simulation course at ETH. A fish swims through a canyon and the kelp moves when the fish swims past. The water is simulated with smoothed particle hydrodynamics (SPH) and the deformable sea life with finite elements (FEM). The two are coupled so they push on each other.
 
-**PCISPH.** For the water we used Predictive-Corrective Incompressible SPH (PCISPH), from Solenthaler and Pajarola (2009). In traditional SPH, each particle’s pressure is computed directly from its density. In PCISPH, we solve for the pressure with an iterative correction loop.
+**PCISPH.** For the water we used Predictive-Corrective Incompressible SPH (PCISPH), from [Solenthaler and Pajarola (2009)](https://doi.org/10.1145/1531326.1531346). In traditional SPH, each particle’s pressure is computed directly from its density. In PCISPH, we solve for the pressure with an iterative correction loop.
 
 First, we find each particle’s neighbours on a uniform grid and compute the non-pressure forces, gravity and viscosity. That happens once per substep. Then the loop. Pressure starts at zero. We predict where the particles would move with the current pressure, measure the density there, and add a pressure correction proportional to the density error, scaled by a precomputed factor, delta. We repeat that three to fifty times, until the average compression is below 0.1 percent.
 
-The fluid sees the tank walls and the deformable fish skin through boundary particles (Akinci 2012): one layer of weighted boundary particles on both. For time integration we use explicit symplectic Euler, split into CFL substeps of at most 1 ms.
+The fluid sees the tank walls and the deformable fish skin through boundary particles ([Akinci et al. 2012](https://doi.org/10.1145/2185520.2185558)): one layer of weighted boundary particles on both. For time integration we use explicit symplectic Euler, split into CFL substeps of at most 1 ms.
 
 **Sphere towing tests.** We towed a sphere to check that water pushes on bodies with the right force: a 20 cm sphere towed at 0.2 m/s, where at 100× water viscosity we expected the drag to follow Schiller-Naumann. In ours, drag fell with velocity, so the extra drag is particle noise, which viscosity damps. With gravity on, hydrostatic pressure turned small particle asymmetries into far too much drag.
 

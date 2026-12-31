@@ -1,5 +1,5 @@
 ---
-title: Apollonian gasket in 3D
+title: "Apollonian Gasket in 3D"
 kind: personal
 where: personal
 sort_date: "2023-10-01"

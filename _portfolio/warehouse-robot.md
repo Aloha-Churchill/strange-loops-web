@@ -1,5 +1,5 @@
 ---
-title: "Autonomous warehouse robot"
+title: "Autonomous Warehouse Robot"
 kind: school
 where: cu
 sort_date: "2022-08-01"

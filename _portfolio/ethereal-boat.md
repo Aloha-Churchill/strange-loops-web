@@ -1,5 +1,5 @@
 ---
-title: "Ethereal boat: an origami boat modeled in CAD"
+title: "Ethereal Boat"
 kind: personal
 where: personal
 sort_date: "2024-02-01"

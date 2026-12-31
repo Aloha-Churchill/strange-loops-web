@@ -3,7 +3,7 @@ title: "Circuit City!"
 kind: school
 where: eth
 sort_date: "2025-09-01"
-when: Computer Graphics, autumn 2025
+when: Computer Graphics, Autumn 2025
 summary: A city built out of a circuit board, rendered with our own ray tracer. Finalist in the course's 2025 rendering competition.
 image: circuit-city.webp
 alt: A night city made of circuit parts. LED towers, glowing orange board traces, a red ring coil and a heat sink, with an orange sunset behind.

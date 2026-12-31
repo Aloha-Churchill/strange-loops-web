@@ -1,9 +1,9 @@
 ---
-title: "3D people from smart glasses and cameras"
+title: "Global 3D Human Reconstruction with Ego-Centric Guidance"
 kind: school
 where: eth
 sort_date: "2026-02-02"
-when: Digital Humans, spring 2026
+when: Digital Humans, Spring 2026
 summary: Putting 3D people in the right spot in the room using smart glasses and several cameras.
 image: human-reconstruction.webp
 alt: Three groups of overlapping 3D body models in white, blue and green.

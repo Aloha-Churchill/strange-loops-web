@@ -1,5 +1,5 @@
 ---
-title: Marangoni bursting
+title: "Marangoni Bursting"
 kind: personal
 where: personal
 sort_date: "2024-08-01"

@@ -1,5 +1,5 @@
 ---
-title: "Water wheel deep dive (or shallow flow?)"
+title: "Water Wheel Deep Dive (or Shallow Flow?)"
 kind: personal
 where: personal
 sort_date: "2025-08-01"

@@ -1,22 +1,3 @@
-/* Floating "popout" navbar — detached from the edges, rounded, elevated with
-   a shadow, and slightly translucent so it reads as a pill floating over
-   whatever's beneath it (the hero photo on the homepage, page content
-   elsewhere) instead of a bar docked flush to the top. */
-nav.navbar-custom.fixed-top {
-  top: 1rem;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  width: calc(100% - 2rem);
-  max-width: 100rem;
-  border-radius: 1rem;
-  border-bottom: none;
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
-  background-color: rgba(250, 250, 248, 0.85);
-  -webkit-backdrop-filter: blur(0.625rem);
-  backdrop-filter: blur(0.625rem);
-}
-
 /* Logo + site title side by side in the navbar brand link */
 .navbar-custom .navbar-brand-logo {
   display: flex;

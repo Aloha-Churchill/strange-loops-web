@@ -1,0 +1,198 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Edit the site at https://app.pagescms.org after installing its GitHub App on this repo.
+#
+# Choices worth knowing:
+# - Bodies use a Markdown source editor (type: code), not the visual rich-text
+#   editor. The visual editor re-writes Markdown on save and would mangle the
+#   $$ math, Liquid tags and <figure> HTML these pages use.
+# - sort_date is a plain string, not a date field: a date field may save an
+#   unquoted YAML date, and Jekyll can't sort a mix of dates and strings.
+# - merge: true keeps any front matter key not listed below when saving.
+
+settings:
+  content:
+    merge: true
+
+media:
+  - name: portfolio
+    label: Project images and videos
+    input: assets/img/portfolio
+    output: /assets/img/portfolio
+    categories: [image, video]
+    rename: safe
+  - name: images
+    label: All images
+    input: assets/img
+    output: /assets/img
+    categories: [image]
+    rename: safe
+
+content:
+  - name: portfolio
+    label: Projects
+    type: collection
+    path: _portfolio
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, when]
+      default: { sort: sort_date, order: desc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: kind
+        type: select
+        required: true
+        options:
+          values:
+            - { value: school, label: School project }
+            - { value: personal, label: Personal project }
+      - name: where
+        type: select
+        description: Not shown on the site.
+        options:
+          values: [eth, cu, personal]
+      - name: sort_date
+        label: Sort date
+        type: string
+        required: true
+        description: YYYY-MM-DD. Newest first on the Projects page. Not shown.
+        pattern: '^\d{4}-\d{2}-\d{2}$'
+      - name: when
+        type: string
+        description: Shown under the title, e.g. "Semester Project, Autumn 2026".
+      - name: summary
+        type: text
+        description: Not shown anywhere right now.
+      - name: image
+        type: image
+        description: Main picture at the top of the project page (and the card, unless Card image is set).
+        options: { media: portfolio }
+      - name: card_image
+        label: Card image
+        type: image
+        description: Optional different picture for the Projects card.
+        options: { media: portfolio }
+      - name: alt
+        label: Image alt text
+        type: text
+      - name: caption
+        label: Image caption
+        type: text
+      - name: video
+        type: file
+        options: { media: portfolio, categories: [video] }
+      - name: poster
+        label: Video poster
+        type: image
+        options: { media: portfolio }
+      - name: video_caption
+        label: Video caption
+        type: text
+      - name: with
+        label: Collaborators
+        type: string
+      - name: supervisors
+        type: string
+      - name: tools
+        type: string
+      - name: links
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+      - name: math
+        label: Uses math ($$ blocks)
+        type: boolean
+      - name: body
+        label: Page text (Markdown)
+        type: code
+        options: { format: markdown }
+
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, subtitle]
+    fields:
+      - name: layout
+        type: string
+        hidden: true
+        default: post
+      - name: title
+        type: string
+        required: true
+      - name: subtitle
+        type: string
+      - name: tags
+        type: string
+        list: true
+      - name: body
+        label: Post text (Markdown)
+        type: code
+        options: { format: markdown }
+
+  - name: projects
+    label: Project posts (old)
+    type: collection
+    path: _projects
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: layout
+        type: string
+        hidden: true
+        default: post
+      - name: title
+        type: string
+        required: true
+      - name: tags
+        type: string
+        list: true
+      - name: body
+        label: Text (Markdown)
+        type: code
+        options: { format: markdown }
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: about
+        label: About
+        type: file
+        path: aboutme.md
+        fields:
+          - name: layout
+            type: string
+            hidden: true
+            default: page
+          - name: title
+            type: string
+          - name: body
+            label: Page text (Markdown and HTML)
+            type: code
+            options: { format: markdown }
+      - name: excitingloops
+        label: Exciting loops
+        type: file
+        path: excitingloops.md
+        fields:
+          - name: layout
+            type: string
+            hidden: true
+            default: page
+          - name: title
+            type: string
+          - name: body
+            label: Page text (Markdown)
+            type: code
+            options: { format: markdown }

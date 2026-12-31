@@ -1,5 +1,5 @@
 ---
-title: "Racing Rodents: How much do hamsters actually run in a day?"
+title: "Racing Rodents: How Much Do Hamsters Actually Run in a Day?"
 kind: personal
 where: personal
 sort_date: "2021-05-01"

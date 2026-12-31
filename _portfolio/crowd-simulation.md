@@ -1,9 +1,9 @@
 ---
-title: "Fast pedestrian crowd simulation"
+title: "Optimizing the Social Force Model"
 kind: school
 where: eth
 sort_date: "2026-02-03"
-when: Advanced Systems Lab, spring 2026
+when: Advanced Systems Lab, Spring 2026
 summary: "Making a pedestrian crowd simulation run as fast as possible on a single CPU core."
 card_image: crowd-simulation-card.webp
 with: Alexander Bertrand, Magdalena Heeg and Oscar Jauffret

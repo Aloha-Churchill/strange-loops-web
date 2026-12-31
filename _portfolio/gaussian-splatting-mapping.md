@@ -1,9 +1,9 @@
 ---
-title: "Real-time 3D mapping with Gaussian splatting"
+title: "Real-Time 3D Mapping with Gaussian Splatting"
 kind: school
 where: eth
 sort_date: "2026-02-01"
-when: 3D Vision, spring 2026
+when: 3D Vision, Spring 2026
 summary: Photorealistic 3D maps from a laser scanner, a camera and a motion sensor.
 image: gaussian-splatting-poster.webp
 card_image: gaussian-splatting-card.webp

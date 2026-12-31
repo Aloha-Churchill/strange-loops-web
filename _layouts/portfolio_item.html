@@ -9,8 +9,10 @@ layout: page
   </p>
 
   {% if p.image or p.image_url %}
+  {% comment %} Files live in assets/img/portfolio. Front matter may hold a bare file name or the full path Pages CMS writes, so keep only the file name. {% endcomment %}
+  {% assign img = p.image | split: '/' | last %}
   <figure>
-    <img src="{% if p.image_url %}{{ p.image_url }}{% else %}{{ '/assets/img/portfolio/' | append: p.image | relative_url }}{% endif %}" alt="{{ p.alt | escape }}" decoding="async">
+    <img src="{% if p.image_url %}{{ p.image_url }}{% else %}{{ '/assets/img/portfolio/' | append: img | relative_url }}{% endif %}" alt="{{ p.alt | escape }}" decoding="async">
     {% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
@@ -18,8 +20,9 @@ layout: page
   <div class="pf-item-body">{{ content }}</div>
 
   {% if p.video %}
+  {% assign vid = p.video | split: '/' | last %}{% assign poster = p.poster | split: '/' | last %}
   <figure>
-    <video src="{{ '/assets/img/portfolio/' | append: p.video | relative_url }}" poster="{{ '/assets/img/portfolio/' | append: p.poster | relative_url }}" muted loop playsinline controls preload="none"></video>
+    <video src="{{ '/assets/img/portfolio/' | append: vid | relative_url }}" poster="{{ '/assets/img/portfolio/' | append: poster | relative_url }}" muted loop playsinline controls preload="none"></video>
     {% if p.video_caption %}<figcaption>{{ p.video_caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
