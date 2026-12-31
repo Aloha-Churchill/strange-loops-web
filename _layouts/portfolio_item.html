@@ -37,7 +37,7 @@ layout: page
 
   {% if p.links %}
   <p class="pf-links">
-    {% for l in p.links %}{% assign first = l.url | slice: 0 %}<a href="{% if first == '/' %}{{ l.url | relative_url }}{% else %}{{ l.url }}{% endif %}">{{ l.name }}</a>{% endfor %}
+    {% for l in p.links %}{% assign href = l.file | default: l.url %}{% assign first = href | slice: 0 %}<a href="{% if first == '/' %}{{ href | relative_url }}{% else %}{{ href }}{% endif %}">{{ l.name }}</a>{% endfor %}
   </p>
   {% endif %}
 

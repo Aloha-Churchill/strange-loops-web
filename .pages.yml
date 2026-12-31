@@ -27,6 +27,12 @@ media:
     output: /assets/img
     categories: [image]
     rename: safe
+  - name: documents
+    label: PDFs
+    input: assets/docs
+    output: /assets/docs
+    extensions: [pdf]
+    rename: safe
 
 content:
   - name: portfolio
@@ -106,9 +112,15 @@ content:
           - name: name
             type: string
             required: true
+            description: Button text, e.g. "Report (PDF)".
           - name: url
             type: string
-            required: true
+            description: A web address. Leave empty if you upload a PDF below.
+          - name: file
+            label: PDF
+            type: file
+            description: Upload a PDF (a class paper, a report). Used instead of the URL.
+            options: { media: documents }
       - name: math
         label: Uses math ($$ blocks)
         type: boolean
