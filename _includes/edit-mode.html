@@ -33,6 +33,9 @@
     border: 2px solid #2F6F8F; border-radius: 4px; white-space: pre-wrap;
   }
   .edit-src.saved { border-color: #3f8f5a; }
+  .edit-del { display: flex; gap: 0.5rem; align-items: center; margin: -0.5rem 0 1rem; font: 0.9rem/1.4 'Open Sans', sans-serif; }
+  .edit-del button { padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid #c9c2b2; background: #fff; color: #2B2A27; cursor: pointer; }
+  .edit-del button.danger { background: #9b2c2c; border-color: #9b2c2c; color: #fff; }
 </style>
 <script>
 (function () {
@@ -99,7 +102,7 @@
       box._block = el;
       grow(box);
       box.focus();
-      box.addEventListener('input', function () { grow(box); });
+      box.addEventListener('input', function () { grow(box); if (box._bar) { box._bar.remove(); box._bar = null; } });
       box.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { box.value = box.dataset.old; box.blur(); }
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); box.blur(); }
@@ -116,7 +119,9 @@
       return;
     }
     var del = !now.trim();
-    if (del && !confirm('Delete this block from the page?')) { box.value = old; grow(box); return; }
+    // Ask before deleting, with buttons in the page (browser dialogs can be
+    // suppressed: the app's browser pane answers confirm() with Cancel unseen).
+    if (del && !box._confirmed) { askDelete(box); return; }
     pending = post('/save', { path: SOURCE, start: +box.dataset.start, old: old, new: now }).then(function (res) {
       if (res.ok && del) {
         box.remove();          // the rendered block stays hidden until the reload
@@ -131,6 +136,18 @@
         say('Not saved: ' + res.message, true);
       }
     });
+  }
+
+  function askDelete(box) {
+    if (box._bar) return;
+    var bar = document.createElement('div');
+    bar.className = 'edit-del';
+    bar.innerHTML = '<span>Delete this block?</span><button type="button" class="danger">Delete</button><button type="button">Keep</button>';
+    var buttons = bar.querySelectorAll('button');
+    buttons[0].addEventListener('click', function () { bar.remove(); box._bar = null; box._confirmed = true; save(box); });
+    buttons[1].addEventListener('click', function () { bar.remove(); box._bar = null; box.value = box.dataset.old; grow(box); box.focus(); });
+    box.after(bar);
+    box._bar = bar;
   }
 
   function onClick(e) {
@@ -153,7 +170,7 @@
     }
     document.querySelectorAll('[data-editable]').forEach(function (el) { el.removeAttribute('data-editable'); });
     if (!savedAny) {
-      document.querySelectorAll('.edit-src').forEach(function (b) { b._block.hidden = false; b._block.style.display = ''; b.remove(); });
+      document.querySelectorAll('.edit-src').forEach(function (b) { b._block.hidden = false; b._block.style.display = ''; if (b._bar) b._bar.remove(); b.remove(); });
       return;
     }
     say('Waiting for Jekyll to rebuild...');
