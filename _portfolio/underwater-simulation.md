@@ -17,7 +17,9 @@ math: true
 
 I took the Physically Based Simulation course at ETH this past semester. For our course project, we could choose do simulate almost anything. Our group was interested in coupling multiple techniques we learned in class and ended up deciding on fluid based simulation with FEM components in an underwater ocean scene.
 
-**Fluid Simulation:** For the water we used Predictive-Corrective Incompressible SPH (PCISPH), from [Solenthaler and Pajarola (2009)](https://doi.org/10.1145/1531326.1531346) [[1]](#ref-1). In traditional SPH, each particle’s pressure is computed directly from its density. In PCISPH, we solve for the pressure with an iterative correction loop. This allows for taking bigger timesteps than in traditional SPH because in SPH, the stiffness has to be huge to simulate the incompressibility of water, and thus makes the numerical stablity shakey unless very small time steps are taken.
+## Fluid Simulation
+
+For the water we used Predictive-Corrective Incompressible SPH (PCISPH), from [Solenthaler and Pajarola (2009)](https://doi.org/10.1145/1531326.1531346) [[1]](#ref-1). In traditional SPH, each particle’s pressure is computed directly from its density. In PCISPH, we solve for the pressure with an iterative correction loop. This allows for taking bigger timesteps than in traditional SPH because in SPH, the stiffness has to be huge to simulate the incompressibility of water, and thus makes the numerical stablity shakey unless very small time steps are taken.
 
 
 
@@ -26,7 +28,9 @@ The fluid sees the tank walls and the deformable fish skin through boundary part
 
 
 
-**Choosing the timestep.** Finally, we want to determine the timestep for each simulation step. The CFL condition determines the timestep. No particle may move more than a quarter of a smoothing length per step, so the step length comes from the current maximum velocity and acceleration, capped at 1 ms. That step length also sets delta.
+## Choosing the timestep
+
+Finally, we needed to choose the timestep for each simulation step, because we noticed that some timesteps resulted in a degenerate simulation. We used the principle of the CFL condition which is a way of determining which timestep to choose. The basic principle is that no particle may move more than a quarter of a smoothing length per step. Here's the formula.
 
 $$
 \Delta t = \min\left(0.25\,\frac{h}{v_{max}},\; 0.25\sqrt{\frac{h}{a_{max}}},\; 1\,\text{ms}\right)

@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Local save helper for edit mode (see _includes/edit-mode.html).
 
-Runs next to `jekyll serve`. The page sends the paragraph's text before and
-after an edit; this finds the changed words in the page's Markdown source and
-replaces only those, so links, bold and other formatting around them survive.
+Runs next to `jekyll serve`. Edit mode works on whole Markdown blocks:
 
-It refuses (and changes nothing) when it can't find the edited words exactly
-once, e.g. when the edit touches link text or **bold** markup.
+  POST /source {path, probe}           -> {ok, src, start}
+      Finds the source block (paragraph, list item, heading, $$ math block...)
+      whose text best matches `probe`, the block's text as the page shows it.
+  POST /save {path, start, old, new}   -> {ok, message}
+      Replaces that exact source block. `old` must still be in the file:
+      at `start`, or else exactly once anywhere.
+
+Because the browser edits the source itself (links, **bold**, $$ math and
+HTML included), nothing has to be mapped back from rendered text.
 
 Usage: python3 _tools/edit_server.py   (listens on 127.0.0.1:4001)
 """
@@ -20,125 +25,68 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
 PORT = 4001
 ALLOWED_ORIGINS = {'http://localhost:4000', 'http://127.0.0.1:4000'}
 
-# Characters kramdown renders differently from the source, mapped back.
-# One-to-one maps keep string positions aligned with the raw file.
-ONE_TO_ONE = str.maketrans({'‘': "'", '’': "'", '“': '"', '”': '"', '\n': ' ', ' ': ' '})
-MULTI = [('…', '...'), ('—', '---'), ('–', '--')]
-
-
-def norm_raw(s):
-    """Normalise source text without changing its length."""
-    return s.translate(ONE_TO_ONE)
-
-
-def norm_rendered(s):
-    """Normalise text taken from the browser so it can be found in the source."""
-    s = s.translate(ONE_TO_ONE)
-    for a, b in MULTI:
-        s = s.replace(a, b)
-    return ' '.join(s.split())
+# Rendered text and source differ in typography and markup; compare both
+# after reducing them to the same rough form.
+TYPO = str.maketrans({'\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"', '\u00a0': ' '})
+MULTI = [('\u2026', '...'), ('\u2014', '---'), ('\u2013', '--')]
+# Markup the page never shows as text: link targets, HTML tags, Liquid, IAL.
+HIDDEN = re.compile(r'\]\([^)]*\)|<[^>]*>|\{\{.*?\}\}|\{%.*?%\}|\{:[^}]*\}', re.S)
 
 
 class Refused(Exception):
     pass
 
 
-FORMAT_MSG = ('That part of the paragraph has formatting (a link, bold, math or HTML) '
-              'that edit mode can\'t map. Ask Claude to make this change.')
-# Markup the page never shows as text: link targets, HTML tags, Liquid. Masked
-# (same length) so a search can't land inside a URL or a tag.
-MASK = re.compile(r'\]\([^)]*\)|<[^>]*>|\{\{.*?\}\}|\{%.*?%\}', re.S)
+def key(s):
+    """Rough comparable form of rendered text (or of plain() output)."""
+    s = s.translate(TYPO)
+    for a, b in MULTI:
+        s = s.replace(a, b)
+    s = re.sub(r'[*_`\[\]\\$]', '', s)
+    return ' '.join(s.split())
 
 
-def mask(s):
-    return MASK.sub(lambda m: '\0' * len(m.group()), s)
-
-
-def plain(s):
-    """Rough rendered text of a Markdown snippet, for finding the right block."""
-    s = MASK.sub(' ', s)
+def plain(src):
+    """Rough rendered text of a Markdown block."""
+    s = HIDDEN.sub(' ', src)
     s = re.sub(r'^\s*(#+|[-*+]|\d+\.|>)\s+', '', s, flags=re.M)
-    s = re.sub(r'\*\*|__|[*`\[\]\\]', '', s)
-    return norm_rendered(s)
+    return key(s)
 
 
 def body_start(raw):
-    """Offset just past the front matter."""
     m = re.match(r'---\n.*?\n---\n', raw, re.S)
     return m.end() if m else 0
 
 
-def find_block(raw, old_n):
-    """(start, end) of the source block (paragraph or line) that renders as old_n."""
-    base = body_start(raw)
-    units = []
-    for m in re.finditer(r'(?:[^\n]+\n?)+', raw[base:]):      # paragraphs
-        units.append((base + m.start(), base + m.end()))
-    for m in re.finditer(r'[^\n]+', raw[base:]):                # single lines (list items, captions)
-        units.append((base + m.start(), base + m.end()))
-    scored = sorted(((difflib.SequenceMatcher(None, plain(raw[a:b]), old_n).ratio(), a, b) for a, b in units), reverse=True)
-    if not scored or scored[0][0] < 0.6:
-        raise Refused('Could not find this paragraph in the source file. Ask Claude to make this change.')
-    # Prefer the smallest unit among equally good matches (a line inside a paragraph).
-    best = [u for u in scored if u[0] >= scored[0][0] - 1e-9]
-    _, a, b = min(best, key=lambda u: u[2] - u[1])
-    return a, b
+def find_block(raw, probe):
+    """(start, src) of the source block whose text best matches probe."""
+    base, want = body_start(raw), key(probe)
+    if not want:
+        raise Refused('Empty block.')
+    units = set()
+    for pat in (r'(?:[^\n]*\S[^\n]*\n?)+', r'[^\n]*\S[^\n]*'):   # paragraphs, then single lines
+        for m in re.finditer(pat, raw[base:]):
+            a, b = base + m.start(), base + m.end()
+            while b > a and raw[b - 1] == '\n':
+                b -= 1
+            units.add((a, b))
+    scored = [(difflib.SequenceMatcher(None, plain(raw[a:b]), want, autojunk=False).ratio(), a, b) for a, b in units]
+    top = max(scored)[0] if scored else 0
+    if top < 0.6:
+        raise Refused('Could not find this block in the source file.')
+    # Among equally good matches prefer the smallest (a list item over its whole list).
+    _, a, b = min((u for u in scored if u[0] >= top - 1e-9), key=lambda u: u[2] - u[1])
+    return a, raw[a:b]
 
 
-def apply_edit(raw, old, new):
-    """Return raw with the old->new change applied, or raise Refused."""
-    old_n, new_n = norm_rendered(old), norm_rendered(new)
-    if old_n == new_n:
-        raise Refused('Nothing changed.')
-
-    # The changed span: strip the common prefix and suffix.
-    p = 0
-    while p < min(len(old_n), len(new_n)) and old_n[p] == new_n[p]:
-        p += 1
-    s = 0
-    while s < min(len(old_n), len(new_n)) - p and old_n[-1 - s] == new_n[-1 - s]:
-        s += 1
-    start, end = p, len(old_n) - s          # old_n[start:end] became new_n[p:len(new_n)-s]
-    new_mid = new_n[p:len(new_n) - s]
-
-    a, b = find_block(raw, old_n)
-    hay = mask(norm_raw(raw[a:b]))
-
-    def ok(l, r):
-        """Context old_n[l:r] pins one spot: once in the paragraph and once in its source."""
-        ctx = old_n[l:r]
-        return ctx and old_n.count(ctx) == 1 and hay.count(ctx) == 1
-
-    # Grow context around the change until it pins one spot. A side stops
-    # growing when it would run into markup the page doesn't show.
-    left, right = start, end
-    if left == right:                         # pure insertion: need some context
-        left, right = max(0, left - 1), min(len(old_n), right + 1)
-    if old_n[left:right] and hay.count(old_n[left:right]) == 0:
-        raise Refused(FORMAT_MSG)
-    left_done = right_done = False
-    while not ok(left, right):
-        grew = False
-        if not left_done and left > 0:
-            if hay.count(old_n[left - 1:right]):
-                left -= 1; grew = True
-            else:
-                left_done = True
-        if not right_done and right < len(old_n):
-            if hay.count(old_n[left:right + 1]):
-                right += 1; grew = True
-            else:
-                right_done = True
-        if not grew:
-            raise Refused('Edit mode could not pin down which words changed (they repeat or sit next to '
-                          'formatting). Ask Claude to make this change.')
-
-    ctx = old_n[left:right]
-    pos = a + hay.index(ctx)
-    keep_l, keep_r = start - left, right - end
-    piece = raw[pos:pos + len(ctx)]
-    replacement = piece[:keep_l] + new_mid + piece[len(piece) - keep_r:]
-    return raw[:pos] + replacement + raw[pos + len(ctx):]
+def replace_block(raw, start, old, new):
+    if raw[start:start + len(old)] != old:
+        if raw.count(old) != 1:
+            raise Refused('The file changed since you opened this block. Reload the page and try again.')
+        start = raw.index(old)
+    if not new.strip():
+        raise Refused('Empty block. To delete a whole paragraph, ask Claude.')
+    return raw[:start] + new + raw[start + len(old):]
 
 
 def resolve(rel):
@@ -165,7 +113,7 @@ class Handler(BaseHTTPRequestHandler):
         self._headers(204)
 
     def do_POST(self):
-        if self.path != '/save' or self.headers.get('Origin', '') not in ALLOWED_ORIGINS:
+        if self.path not in ('/source', '/save') or self.headers.get('Origin', '') not in ALLOWED_ORIGINS:
             self._headers(403)
             self.wfile.write(b'{"ok":false,"message":"forbidden"}')
             return
@@ -174,11 +122,15 @@ class Handler(BaseHTTPRequestHandler):
             path = resolve(body['path'])
             with open(path, encoding='utf-8') as f:
                 raw = f.read()
-            updated = apply_edit(raw, body['old'], body['new'])
-            with open(path, 'w', encoding='utf-8') as f:
-                f.write(updated)
-            result = {'ok': True, 'message': 'Saved to ' + body['path']}
-            print('saved', body['path'])
+            if self.path == '/source':
+                start, src = find_block(raw, body['probe'])
+                result = {'ok': True, 'start': start, 'src': src}
+            else:
+                updated = replace_block(raw, int(body['start']), body['old'], body['new'])
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(updated)
+                result = {'ok': True, 'message': 'Saved to ' + body['path']}
+                print('saved', body['path'])
         except Refused as e:
             result = {'ok': False, 'message': str(e)}
         except (KeyError, ValueError) as e:

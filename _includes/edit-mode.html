@@ -1,7 +1,9 @@
 <!-- Edit mode: local only (included when jekyll.environment is "development",
      i.e. `jekyll serve`; GitHub Pages builds in production and never ships this).
-     Click "Edit text", type into a paragraph, click away: the change is sent to
-     _tools/edit_server.py, which writes it into this page's Markdown file. -->
+     Click "Edit text", click a block: it turns into a box with its Markdown
+     source (links, **bold**, $$ math). Click away to save, Escape to cancel.
+     _tools/edit_server.py swaps that block in this page's Markdown file.
+     "Done editing" reloads the page once Jekyll has rebuilt it. -->
 {% if page.path %}
 <button id="edit-toggle" type="button" aria-pressed="false">Edit text</button>
 <div id="edit-toast" role="status" aria-live="polite"></div>
@@ -23,79 +25,146 @@
   #edit-toast.bad { background: #9b2c2c; }
   body.editing [data-editable] { outline: 1px dashed rgba(47, 111, 143, 0.45); outline-offset: 3px; border-radius: 2px; cursor: text; }
   body.editing [data-editable]:hover { outline-color: #2F6F8F; }
-  body.editing [data-editable]:focus { outline: 2px solid #2F6F8F; background: rgba(47, 111, 143, 0.06); }
+  .edit-src {
+    display: block; box-sizing: border-box; width: 100%; margin: 1rem 0; padding: 0.6rem 0.75rem; resize: vertical;
+    font: 0.95rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: inherit; background: rgba(47, 111, 143, 0.06);
+    border: 2px solid #2F6F8F; border-radius: 4px; white-space: pre-wrap;
+  }
+  .edit-src.saved { border-color: #3f8f5a; }
 </style>
 <script>
 (function () {
   var SOURCE = {{ page.path | jsonify }};
-  var SAVE_URL = 'http://127.0.0.1:4001/save';
+  var SERVER = 'http://127.0.0.1:4001';
   var root = document.querySelector('.pf-item-body') || document.querySelector('article.blog-post') || document.querySelector('[role="main"]');
   var toggle = document.getElementById('edit-toggle'), toast = document.getElementById('edit-toast');
   if (!root) { toggle.remove(); return; }
 
-  // Text blocks only. Math, images and widgets are left alone.
-  var blocks = Array.prototype.filter.call(root.querySelectorAll('p, li, h2, h3, h4, figcaption, blockquote'), function (el) {
-    if (el.querySelector('p, li, ul, ol, mjx-container, img, video, iframe, svg, script')) return false;
-    if (el.closest('pre, code, .pf-links, .pf-back')) return false;
-    return el.textContent.trim().length > 0;
-  });
-
-  var timer;
+  var timer, baseline = null, savedAny = false, pending = Promise.resolve();
   function say(msg, bad) {
     toast.textContent = msg;
     toast.className = 'show' + (bad ? ' bad' : '');
     clearTimeout(timer);
     timer = setTimeout(function () { toast.className = ''; }, bad ? 6000 : 2500);
   }
+  function post(url, data) {
+    return fetch(SERVER + url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); }, function () {
+        return { ok: false, message: 'the edit server is not running (python3 _tools/edit_server.py).' };
+      });
+  }
+
+  // Text blocks, and display math. Images and widgets are left alone.
+  function blocks() {
+    return Array.prototype.filter.call(root.querySelectorAll('p, li, h2, h3, h4, figcaption, blockquote, mjx-container[display="true"]'), function (el) {
+      if (el.tagName !== 'MJX-CONTAINER' && el.querySelector('p, li, ul, ol, img, video, iframe, script, mjx-container[display="true"]')) return false;
+      if (el.closest('pre, code, .pf-links, .pf-back')) return false;
+      if (el.tagName !== 'MJX-CONTAINER' && el.parentElement.closest('mjx-container')) return false;
+      return el.textContent.trim().length > 0;
+    });
+  }
+
+  // The block's text as written, with each typeset formula swapped back to its TeX.
+  function probe(el) {
+    var tex = new Map();
+    var doc = window.MathJax && MathJax.startup && MathJax.startup.document;
+    if (doc && doc.getMathItemsWithin) doc.getMathItemsWithin(el).forEach(function (m) { tex.set(m.typesetRoot, m.math); });
+    function walk(n) {
+      if (tex.has(n)) return ' ' + tex.get(n) + ' ';
+      if (n.nodeType === 3) return n.nodeValue;
+      return Array.prototype.map.call(n.childNodes, walk).join('');
+    }
+    return walk(el);
+  }
+
+  function grow(box) { box.style.height = 'auto'; box.style.height = box.scrollHeight + 4 + 'px'; }
+
+  function open(el) {
+    if (el.dataset.opening) return;
+    el.dataset.opening = '1';
+    post('/source', { path: SOURCE, probe: probe(el) }).then(function (res) {
+      delete el.dataset.opening;
+      if (!res.ok) { say('Can\'t edit this block: ' + res.message, true); return; }
+      var box = document.createElement('textarea');
+      box.className = 'edit-src';
+      box.value = res.src;
+      box.spellcheck = true;
+      box.dataset.start = res.start;
+      box.dataset.old = res.src;
+      el.hidden = true;
+      el.style.display = 'none';
+      el.after(box);
+      box._block = el;
+      grow(box);
+      box.focus();
+      box.addEventListener('input', function () { grow(box); });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { box.value = box.dataset.old; box.blur(); }
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); box.blur(); }
+      });
+      box.addEventListener('blur', function () { save(box); });
+    });
+  }
+
+  function save(box) {
+    var old = box.dataset.old, now = box.value;
+    if (now === old) {
+      // Untouched (or cancelled) and never saved: show the rendered block again.
+      if (!box.classList.contains('saved')) { box._block.hidden = false; box._block.style.display = ''; box.remove(); }
+      return;
+    }
+    pending = post('/save', { path: SOURCE, start: +box.dataset.start, old: old, new: now }).then(function (res) {
+      if (res.ok) {
+        box.dataset.old = now;
+        box.classList.add('saved');
+        savedAny = true;
+        say('Saved. "Done editing" shows the result.');
+      } else {
+        say('Not saved: ' + res.message, true);
+      }
+    });
+  }
+
+  function onClick(e) {
+    if (!document.body.classList.contains('editing')) return;
+    var el = e.target.closest('[data-editable]');
+    if (!el) return;
+    e.preventDefault();   // a click on a link inside the block edits it instead of following it
+    open(el);
+  }
 
   function setEditing(on) {
     document.body.classList.toggle('editing', on);
     toggle.setAttribute('aria-pressed', on);
     toggle.textContent = on ? 'Done editing' : 'Edit text';
-    blocks.forEach(function (el) {
-      if (on) {
-        el.setAttribute('data-editable', '');
-        el.setAttribute('contenteditable', 'plaintext-only');
-        el.spellcheck = true;
-      } else {
-        el.removeAttribute('data-editable');
-        el.removeAttribute('contenteditable');
-      }
-    });
+    if (on) {
+      blocks().forEach(function (el) { el.setAttribute('data-editable', ''); });
+      // Remember the page as served, to tell when Jekyll has rebuilt it.
+      fetch(location.href).then(function (r) { return r.text(); }).then(function (t) { baseline = t; });
+      return;
+    }
+    document.querySelectorAll('[data-editable]').forEach(function (el) { el.removeAttribute('data-editable'); });
+    if (!savedAny) {
+      document.querySelectorAll('.edit-src').forEach(function (b) { b._block.hidden = false; b._block.style.display = ''; b.remove(); });
+      return;
+    }
+    say('Waiting for Jekyll to rebuild...');
+    var tries = 0;
+    (function poll() {
+      fetch(location.href, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+        if ((baseline !== null && t !== baseline) || ++tries > 30) location.reload();
+        else setTimeout(poll, 500);
+      }, function () { setTimeout(poll, 500); });
+    })();
   }
 
-  blocks.forEach(function (el) {
-    el.addEventListener('focus', function () {
-      if (!el.isContentEditable) return;
-      el.dataset.before = el.innerText;
-      el.dataset.beforeHtml = el.innerHTML;
-    });
-    // Enter would split the paragraph, which edit mode can't save: treat it as "done".
-    el.addEventListener('keydown', function (e) {
-      if (!el.isContentEditable) return;
-      if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
-      if (e.key === 'Escape') { el.innerHTML = el.dataset.beforeHtml; el.blur(); }
-    });
-    el.addEventListener('blur', function () {
-      if (!el.isContentEditable || el.dataset.before === undefined) return;
-      var before = el.dataset.before, after = el.innerText;
-      delete el.dataset.before;
-      if (before === after) return;
-      fetch(SAVE_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ path: SOURCE, old: before, new: after })
-      }).then(function (r) { return r.json(); }).then(function (res) {
-        if (res.ok) { say('Saved. ' + res.message); }
-        else { el.innerHTML = el.dataset.beforeHtml; say('Not saved: ' + res.message, true); }
-      }).catch(function () {
-        el.innerHTML = el.dataset.beforeHtml;
-        say('Not saved: the edit server is not running (python3 _tools/edit_server.py).', true);
-      });
-    });
+  root.addEventListener('click', onClick);
+  toggle.addEventListener('click', function () {
+    // Blur saves the open box; wait for that save before leaving edit mode.
+    if (document.activeElement && document.activeElement.classList.contains('edit-src')) document.activeElement.blur();
+    pending.then(function () { setEditing(!document.body.classList.contains('editing')); });
   });
-
-  toggle.addEventListener('click', function () { setEditing(!document.body.classList.contains('editing')); });
 })();
 </script>
 {% endif %}
