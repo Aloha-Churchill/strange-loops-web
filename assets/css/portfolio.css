@@ -274,6 +274,19 @@ html[data-theme="dark"] .pf-note {
   color: #6B6558;
   font-size: 0.875rem;
   line-height: 1.4;
+  text-align: center;
+}
+
+/* Smaller, centered figures: <figure class="pf-narrow"> (tall images) or "pf-medium". */
+.pf-item figure.pf-narrow { max-width: 24rem; margin-left: auto; margin-right: auto; }
+.pf-item figure.pf-medium { max-width: 34rem; margin-left: auto; margin-right: auto; }
+
+/* Captions are numbered automatically in page order: "Figure 1.", "Figure 2." ... */
+.pf-item { counter-reset: figure; }
+.pf-item figcaption::before {
+  counter-increment: figure;
+  content: "Figure " counter(figure) ". ";
+  font-weight: 700;
 }
 
 .pf-item-body {

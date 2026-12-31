@@ -40,10 +40,12 @@ My primary conclusion is that this field (who knows which one at this point) is 
 
 
 # resources
-* https://www.youtube.com/watch?v=-NN_m2yKAAk
-* https://en.wikipedia.org/wiki/Gauss%27s_law
-* https://en.wikipedia.org/wiki/Length_contraction
-* https://en.wikipedia.org/wiki/Del
-* plus other clickable links on Wikipedia around this topic
+
+1. {:#ref-1} https://www.youtube.com/watch?v=-NN_m2yKAAk
+2. {:#ref-2} https://en.wikipedia.org/wiki/Gauss%27s_law
+3. {:#ref-3} https://en.wikipedia.org/wiki/Length_contraction
+4. {:#ref-4} https://en.wikipedia.org/wiki/Del
+
+Plus other clickable links on Wikipedia around this topic.
 
 

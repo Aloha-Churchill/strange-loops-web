@@ -22,15 +22,16 @@ About a year and a half ago, my dad mentioned that he saw a planimeter at a flea
 
 [Simulation](https://aloha-churchill.github.io/planimeter-demo/planimeter.html). The simulation was built with the help of Claude Code.
 
-After making the video, which as you can imagine became a HUGE hit on the YouTube algorithm, because up there with celebrity interviews, cute animal videos, and memes, is of course long explanations of deprecated mechanical calculation tools (nope ;)), I still wanted to see a real planimeter. After a bit of research, it turned out that archives at ETH through the ETHeritage had some original Amsler planimeters manufactured in Switzerland! The ETHeritage staff was kind enough to let me and a couple of classmates test out these planimeters.
+After making the video, which as you can imagine became a HUGE hit on the YouTube algorithm, because up there with celebrity interviews, cute animal videos, and memes, is of course long explanations of deprecated mechanical calculation tools (nope ;)), I still wanted to see a real planimeter. After a bit of research, it turned out that archives at ETH through the ETHeritage [[1]](#ref-1) had some original Amsler planimeters manufactured in Switzerland! The ETHeritage staff was kind enough to let me and a couple of classmates test out these planimeters.
 
 <figure>
   <img src="{{ '/assets/img/portfolio/planimeter-eth.webp' | relative_url }}" alt="A brass polar planimeter on a city map of Zurich, with its tracing point near the lake shore. One arm is engraved ETH Geogr. Inst." loading="lazy" decoding="async">
   <figcaption>A planimeter from ETH’s collection, engraved “ETH Geogr. Inst.”, tracing a map of Zurich.</figcaption>
 </figure>
 
-Resources:
+References:
 
-- [ETHeritage](https://etheritage.ethz.ch/)
-- Special thank you to Dorothea Zimmermann
-- [How Planimeters Work (PDF)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2024/04/HowPlanimetersWork-WabashCollege.pdf)
+1. {:#ref-1} [ETHeritage](https://etheritage.ethz.ch/)
+2. {:#ref-2} [How Planimeters Work (PDF)](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2024/04/HowPlanimetersWork-WabashCollege.pdf)
+
+Special thank you to Dorothea Zimmermann.

@@ -39,7 +39,7 @@ The editor borrows from music and video editing software rather than from roboti
   <figcaption>The workflow for one show.</figcaption>
 </figure>
 
-Transitions between formations come from a path planner inspired by the CAPT paper. It first solves a linear assignment problem to decide which boat goes to which spot. Then it routes boats around keep-off zones and staggers their departures where paths still conflict. Across random formation changes with 60 boats, no pair came closer than 1 m. A naive assignment had 93% of boats below 1 m.
+Transitions between formations come from a path planner inspired by the CAPT paper [[1]](#ref-1). It first solves a linear assignment problem to decide which boat goes to which spot. Then it routes boats around keep-off zones and staggers their departures where paths still conflict. Across random formation changes with 60 boats, no pair came closer than 1 m. A naive assignment had 93% of boats below 1 m.
 
 <figure>
   <img src="{{ '/assets/img/portfolio/way-of-water-planner.webp' | relative_url }}" alt="A scatter plot of the closest approach during transitions for 60 boats. The naive assignment has most points far below the 1 m line. The planner keeps all points just above it." loading="lazy" decoding="async">
@@ -64,6 +64,7 @@ A second tool, Compositore, joins several shows into one program. The user picks
 
 Lights and jets that react to live data from the boats work in simulation but have not been tested on the boats. The whole system still needs testing on the lake. The boat model is planar, and both the simulation and the AI planning are slow.
 
-Resources:
+References:
 
-- [Ramachandran et al., Choreographing the Way of Water: A Computational Framework for Aquatic Robotic Art (NIME 2026)](https://arxiv.org/abs/2607.02174)
+1. {:#ref-1} [Turpin, Michael & Kumar, CAPT: Concurrent assignment and planning of trajectories for multiple robots (IJRR 2014)](https://doi.org/10.1177/0278364913515307)
+2. {:#ref-2} [Ramachandran et al., Choreographing the Way of Water: A Computational Framework for Aquatic Robotic Art (NIME 2026)](https://arxiv.org/abs/2607.02174)
