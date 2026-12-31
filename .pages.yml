@@ -2,9 +2,10 @@
 # Edit the site at https://app.pagescms.org after installing its GitHub App on this repo.
 #
 # Choices worth knowing:
-# - Bodies use a Markdown source editor (type: code), not the visual rich-text
-#   editor. The visual editor re-writes Markdown on save and would mangle the
-#   $$ math, Liquid tags and <figure> HTML these pages use.
+# - Bodies use the visual rich-text editor (with an Editor/Source switch).
+#   Liquid tags and $$ math are marked "preserve" so the editor leaves them
+#   alone. About stays a Markdown source editor because its <style> block
+#   would be stripped by the visual editor.
 # - sort_date is a plain string, not a date field: a date field may save an
 #   unquoted YAML date, and Jekyll can't sort a mix of dates and strings.
 # - merge: true keeps any front matter key not listed below when saving.
@@ -112,9 +113,15 @@ content:
         label: Uses math ($$ blocks)
         type: boolean
       - name: body
-        label: Page text (Markdown)
-        type: code
-        options: { format: markdown }
+        label: Page text
+        type: rich-text
+        options:
+          format: markdown
+          # Keep Liquid tags and $$ math exactly as written.
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+            - { start: '$$', end: '$$' }
 
   - name: posts
     label: Blog posts
@@ -137,9 +144,15 @@ content:
         type: string
         list: true
       - name: body
-        label: Post text (Markdown)
-        type: code
-        options: { format: markdown }
+        label: Post text
+        type: rich-text
+        options:
+          format: markdown
+          # Keep Liquid tags and $$ math exactly as written.
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+            - { start: '$$', end: '$$' }
 
   - name: projects
     label: Project posts (old)
@@ -158,9 +171,15 @@ content:
         type: string
         list: true
       - name: body
-        label: Text (Markdown)
-        type: code
-        options: { format: markdown }
+        label: Text
+        type: rich-text
+        options:
+          format: markdown
+          # Keep Liquid tags and $$ math exactly as written.
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+            - { start: '$$', end: '$$' }
 
   - name: pages
     label: Pages
@@ -193,6 +212,12 @@ content:
           - name: title
             type: string
           - name: body
-            label: Page text (Markdown)
-            type: code
-            options: { format: markdown }
+            label: Page text
+            type: rich-text
+            options:
+              format: markdown
+              # Keep Liquid tags and $$ math exactly as written.
+              preserve:
+                - { start: '{{', end: '}}' }
+                - { start: '{%', end: '%}' }
+                - { start: '$$', end: '$$' }
