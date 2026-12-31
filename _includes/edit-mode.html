@@ -1,7 +1,8 @@
 <!-- Edit mode: local only (included when jekyll.environment is "development",
      i.e. `jekyll serve`; GitHub Pages builds in production and never ships this).
      Click "Edit text", click a block: it turns into a box with its Markdown
-     source (links, **bold**, $$ math). Click away to save, Escape to cancel.
+     source (links, **bold**, $$ math). Click away to save, Escape to cancel,
+     empty the box to delete the block.
      _tools/edit_server.py swaps that block in this page's Markdown file.
      "Done editing" reloads the page once Jekyll has rebuilt it. -->
 {% if page.path %}
@@ -114,8 +115,14 @@
       if (!box.classList.contains('saved')) { box._block.hidden = false; box._block.style.display = ''; box.remove(); }
       return;
     }
+    var del = !now.trim();
+    if (del && !confirm('Delete this block from the page?')) { box.value = old; grow(box); return; }
     pending = post('/save', { path: SOURCE, start: +box.dataset.start, old: old, new: now }).then(function (res) {
-      if (res.ok) {
+      if (res.ok && del) {
+        box.remove();          // the rendered block stays hidden until the reload
+        savedAny = true;
+        say('Deleted. "Done editing" shows the result.');
+      } else if (res.ok) {
         box.dataset.old = now;
         box.classList.add('saved');
         savedAny = true;

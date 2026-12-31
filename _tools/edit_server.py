@@ -7,8 +7,8 @@ Runs next to `jekyll serve`. Edit mode works on whole Markdown blocks:
       Finds the source block (paragraph, list item, heading, $$ math block...)
       whose text best matches `probe`, the block's text as the page shows it.
   POST /save {path, start, old, new}   -> {ok, message}
-      Replaces that exact source block. `old` must still be in the file:
-      at `start`, or else exactly once anywhere.
+      Replaces that exact source block (an empty `new` deletes it). `old`
+      must still be in the file: at `start`, or else exactly once anywhere.
 
 Because the browser edits the source itself (links, **bold**, $$ math and
 HTML included), nothing has to be mapped back from rendered text.
@@ -84,9 +84,19 @@ def replace_block(raw, start, old, new):
         if raw.count(old) != 1:
             raise Refused('The file changed since you opened this block. Reload the page and try again.')
         start = raw.index(old)
-    if not new.strip():
-        raise Refused('Empty block. To delete a whole paragraph, ask Claude.')
-    return raw[:start] + new + raw[start + len(old):]
+    end = start + len(old)
+    if new.strip():
+        return raw[:start] + new + raw[end:]
+    # Empty: delete the block. A line inside a larger block (a list item)
+    # goes with its newline only, so the list stays one list; a whole
+    # paragraph goes with its surrounding blank lines.
+    line_start, line_end = raw[:start].endswith('\n') or start == 0, raw[end:end + 1] in ('\n', '')
+    prev_blank = raw[:start].endswith('\n\n') or start == body_start(raw)
+    next_blank = raw[end:].startswith('\n\n') or not raw[end:].strip()
+    if line_start and line_end and not (prev_blank and next_blank):
+        return raw[:start] + raw[end + 1:]
+    head, tail = raw[:start].rstrip('\n'), raw[end:].lstrip('\n')
+    return head + ('\n\n' + tail if tail else '\n')
 
 
 def resolve(rel):
