@@ -14,6 +14,36 @@ video_caption: The finished film.
 tools: Blender, Python, EEVEE
 ---
 
-Pip's Shocking Adventure is a one-minute animated film about a snail named Pip who goes on a journey through a circuit. Pip climbs a giant battery in a meadow, flips the switch and falls into the negative terminal. Inside, the battery is a landscape of hills where height is voltage, the wire is a glass tube where electrons stream past as current, and the bulb's filament is a tunnel of hot, jiggling atoms that slow the electrons down as resistance. At dusk Pip pops out of the positive terminal and sees the bulb glowing in the dark meadow.
+I've been curious about the animation process for a while, and have been learning more about Blender over the past year. About a year ago, I thought it would be fun to have a "Strange Loops" mascot, just like 3Blue1Brown has the cute little Pi animation figures. In my original thought of what I wanted this character to be, it should be easy to animate, and have some sort of beautiful mathematical phenomenah incorperated into it. I thought a snail with the fibonacci spiral on it's shell might be a good idea.
 
-I wrote the story and a storyboard of five scenes, then built each scene in Blender with Python scripts: the meadow and grass, the battery and cables, the voltage landscape, the wire and the filament. I posed and animated the snail character rig from the [Blender Studio](https://studio.blender.org/characters/) (CC BY 4.0) as Pip, used a battery model from Sketchfab, rendered the scenes in EEVEE at 720p and joined them into the final film with short crossfades. The music, "Under the Garden Canopy", was generated with Lyria.
+<figure class="pf-narrow">
+  <img src="{{ '/assets/img/portfolio/img-2550.webp' | relative_url }}" alt="Describe the image" loading="lazy" decoding="async">
+  <figcaption>Pip v1.0</figcaption>
+</figure>
+
+
+
+
+Finally, a few months ago, I actually got set to try to animate something with this snail character. Because I am a complete amature in animation, I was lucky to find this Blender pre-rigged snail character.
+
+<figure class="pf-narrow">
+  <img src="{{ '/assets/img/portfolio/photo-2026-08-30-14-13-29.webp' | relative_url }}" alt="Describe the image" loading="lazy" decoding="async">
+  <figcaption>Pip (Blender Studio)</figcaption>
+</figure>
+
+
+
+After stealing Pip from Blender Studio mwahahah (no worries, it is available for open use), I thought making a little animation sequence about Pip exploring a circuit could be fun, because at the time for some reason I think I got really confused about what voltage was, and also wanted Pip to be a mascot for educational videos. 
+
+I then started to model an initial scene in Blender. I did this using a bezier spline as the copper pipe, a battery from Sketchfab, and used geometry nodes for the first time to create the grass.
+
+<figure>
+  <img src="{{ '/assets/img/portfolio/photo-2026-09-01-12-05-33.webp' | relative_url }}" alt="Describe the image" loading="lazy" decoding="async">
+  <figcaption>First version of Pip's world</figcaption>
+</figure>
+
+I got stuck trying to hand animate this a couple of times and the project went to the back of the to-do list for a little bit. But I came back recently because I was curious if the Blender MCP from Claude could help me with the animation process. 
+
+I created a storyboard with the different scenes that I wanted and then gave it to Claude to work with. After a few iterations, I was happy with the basic stills that it created from pictures from blender and then described which motion it should be adding for each scene. A couple more iterations later, and a pretty solid animation sequence emerged. I then used Lyria 3.5 to generate music after giving it some parameters that I wanted (like the click sound when the switch went down) and song idea suggestions. Finally, I wrote the captions and had Claude place these in the correct frames.
+
+The final scenes were rendered at 720p with EEVEE.
