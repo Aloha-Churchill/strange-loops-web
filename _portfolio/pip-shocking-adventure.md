@@ -8,7 +8,7 @@ summary: A short animated film in Blender about a snail named Pip who travels th
 image: pip-shocking-adventure.webp
 alt: Pip, a cartoon snail with a yellow shell and big eyes, smiles on top of a giant battery against a sunset sky over a meadow.
 caption: Pip on top of the battery.
-video: pip-shocking-adventure.mp4
+youtube: ZrrWZvyk83U
 poster: pip-shocking-adventure.webp
 video_caption: The finished film.
 tools: Blender, Python, EEVEE
