@@ -9,6 +9,7 @@ image: planimeter-built.webp
 alt: A 3D-printed black planimeter lying on a sketchbook. Two arms meet at a pivot, with a weighted block at one end, a tracing point at the other and a square tracking marker on the shorter arm. A small closed shape is drawn on the page next to it.
 caption: "My 3D-printed planimeter designed in Onshape. Before this, I had tried to use the optical flow sensor on a mouse as a digital planimeter and attach two chopsticks to the mouse, but this didn’t work, so I went with the 3D printing way."
 tools: Onshape, 3D printing, JavaScript
+youtube: TKLWQGGbFVg
 links:
 - name: Video
   url: https://www.youtube.com/watch?v=TKLWQGGbFVg

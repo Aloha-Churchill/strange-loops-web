@@ -1,0 +1,29 @@
+{% comment %}
+  A YouTube video shown as a picture. Clicking swaps in the player, so nothing loads from YouTube until then.
+  Params: id (YouTube video ID), title (used for the button label and iframe title),
+  poster (optional file name in assets/img/portfolio; falls back to YouTube's thumbnail), caption (optional).
+{% endcomment %}
+{% assign yt_poster = include.poster | split: '/' | last %}
+<figure class="yt">
+  <button type="button" class="yt-play" data-yt-id="{{ include.id }}" data-yt-title="{{ include.title | escape }}" aria-label="Play video: {{ include.title | escape }}">
+    <img src="{% if yt_poster %}{{ '/assets/img/portfolio/' | append: yt_poster | relative_url }}{% else %}https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg{% endif %}" alt="" loading="lazy" decoding="async">
+    <span class="yt-icon" aria-hidden="true"></span>
+  </button>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
+<script>
+  if (!window.ytPlayBound) {
+    window.ytPlayBound = true;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.yt-play');
+      if (!b) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.ytId) + '?autoplay=1&rel=0';
+      f.title = b.dataset.ytTitle;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+      f.focus();
+    });
+  }
+</script>
