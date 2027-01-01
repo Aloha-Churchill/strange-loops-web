@@ -8,7 +8,7 @@ summary: A paper boat modeled in Onshape, then floated on shader ripples with fi
 image: ethereal-boat-onshape.webp
 alt: A folded paper boat modeled in Onshape, shown with the front, top and right planes.
 caption: "The boat in Onshape"
-video: ethereal-boat.mp4
+youtube: JGSJtZmtFBQ
 poster: ethereal-boat-poster.webp
 video_caption: The finished scene in the browser, with ripples under the boat and small lights drifting around it.
 tools: Onshape, Three.js, GLSL shaders, JavaScript

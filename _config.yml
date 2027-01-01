@@ -282,6 +282,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - YOUTUBE_UPLOADS.md
   - screenshot.png
   - docs/
   - node_modules

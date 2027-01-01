@@ -19,7 +19,9 @@ layout: page
 
   <div class="pf-item-body">{{ content }}</div>
 
-  {% if p.video %}
+  {% if p.youtube %}
+  {% include youtube.html id=p.youtube poster=p.poster title=p.title caption=p.video_caption %}
+  {% elsif p.video %}
   {% assign vid = p.video | split: '/' | last %}{% assign poster = p.poster | split: '/' | last %}
   <figure>
     <video src="{{ '/assets/img/portfolio/' | append: vid | relative_url }}" poster="{{ '/assets/img/portfolio/' | append: poster | relative_url }}" loop playsinline controls preload="none"></video>
