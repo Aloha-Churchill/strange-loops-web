@@ -9,16 +9,22 @@ Runs next to `jekyll serve`. Edit mode works on whole Markdown blocks:
   POST /save {path, start, old, new}   -> {ok, message}
       Replaces that exact source block (an empty `new` deletes it). `old`
       must still be in the file: at `start`, or else exactly once anywhere.
+  POST /image {path, name, data}       -> {ok, src}
+      Saves a base64 image as WebP under assets/img/ and returns its site
+      path; the page then inserts a figure into the open block's source.
 
 Because the browser edits the source itself (links, **bold**, $$ math and
 HTML included), nothing has to be mapped back from rendered text.
 
 Usage: python3 _tools/edit_server.py   (listens on 127.0.0.1:4001)
 """
+import base64
 import difflib
 import json
 import os
 import re
+import subprocess
+import tempfile
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -100,6 +106,36 @@ def replace_block(raw, start, old, new):
     return head + ('\n\n' + tail if tail else '\n')
 
 
+MAX_IMAGE = 40 * 1024 * 1024
+
+
+def save_image(page, name, data):
+    """Convert an uploaded image to WebP next to the site's others; return its site path.
+
+    Same settings as the rest of the site: longest side at most 1600 px, quality 82.
+    Blog posts go to assets/img/posts, everything else to assets/img/portfolio."""
+    raw = base64.b64decode(data, validate=True)
+    if not raw or len(raw) > MAX_IMAGE:
+        raise Refused('The image is empty or larger than 40 MB.')
+    folder = 'assets/img/posts' if page.startswith('_posts/') else 'assets/img/portfolio'
+    os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
+    stem = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(os.path.basename(name))[0].lower()).strip('-') or 'image'
+    out, n = f'{folder}/{stem}.webp', 2
+    while os.path.exists(os.path.join(ROOT, out)):
+        out, n = f'{folder}/{stem}-{n}.webp', n + 1
+    with tempfile.TemporaryDirectory() as tmp:
+        src = os.path.join(tmp, 'upload')
+        with open(src, 'wb') as f:
+            f.write(raw)
+        # [0]: first frame only, so a GIF or multi-page file still gives one image.
+        r = subprocess.run(['convert', src + '[0]', '-auto-orient', '-strip', '-resize', '1600x1600>',
+                            '-quality', '82', '-define', 'webp:method=6', os.path.join(ROOT, out)],
+                           capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        raise Refused('Could not convert this image: ' + (r.stderr.strip().splitlines() or ['unknown error'])[-1])
+    return '/' + out
+
+
 def resolve(rel):
     path = os.path.realpath(os.path.join(ROOT, rel))
     if not path.startswith(ROOT + os.sep) or not path.endswith(('.md', '.markdown', '.html')):
@@ -124,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
         self._headers(204)
 
     def do_POST(self):
-        if self.path not in ('/source', '/save') or self.headers.get('Origin', '') not in ALLOWED_ORIGINS:
+        if self.path not in ('/source', '/save', '/image') or self.headers.get('Origin', '') not in ALLOWED_ORIGINS:
             self._headers(403)
             self.wfile.write(b'{"ok":false,"message":"forbidden"}')
             return
@@ -133,7 +169,10 @@ class Handler(BaseHTTPRequestHandler):
             path = resolve(body['path'])
             with open(path, encoding='utf-8') as f:
                 raw = f.read()
-            if self.path == '/source':
+            if self.path == '/image':
+                result = {'ok': True, 'src': save_image(body['path'], body['name'], body['data'])}
+                print('image', result['src'])
+            elif self.path == '/source':
                 start, src = find_block(raw, body['probe'])
                 result = {'ok': True, 'start': start, 'src': src}
             else:

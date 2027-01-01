@@ -2,7 +2,8 @@
      i.e. `jekyll serve`; GitHub Pages builds in production and never ships this).
      Click "Edit text", click a block: it turns into a box with its Markdown
      source (links, **bold**, $$ math). Click away to save, Escape to cancel,
-     empty the box to delete the block.
+     empty the box to delete the block, "+ Add image" to upload a picture
+     (saved as WebP) and insert a figure after the block.
      _tools/edit_server.py swaps that block in this page's Markdown file.
      "Done editing" reloads the page once Jekyll has rebuilt it. -->
 {% if page.path %}
@@ -35,6 +36,7 @@
   .edit-src.saved { border-color: #3f8f5a; }
   .edit-src.unsaved { border-color: #9b2c2c; }
   .edit-tools { margin: -0.6rem 0 1rem; }
+  .edit-tools button + button { margin-left: 1.25rem; }
   .edit-tools button { padding: 0; border: 0; background: none; color: #2F6F8F; font: 600 0.85rem/1.4 'Open Sans', sans-serif; cursor: pointer; }
   .edit-del { display: flex; gap: 0.5rem; align-items: center; margin: -0.5rem 0 1rem; font: 0.9rem/1.4 'Open Sans', sans-serif; }
   .edit-del button { padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid #c9c2b2; background: #fff; color: #2B2A27; cursor: pointer; }
@@ -104,15 +106,36 @@
       el.after(box);
       box._block = el;
       // "+ New paragraph below": a blank line in the source starts a new block.
+      // "+ Add image": upload a picture and append a figure after this block.
       var tools = document.createElement('div');
       tools.className = 'edit-tools';
-      tools.innerHTML = '<button type="button">+ New paragraph below</button>';
-      tools.firstChild.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the box focused
-      tools.firstChild.addEventListener('click', function () {
-        box.value = box.value.replace(/\s+$/, '') + '\n\n';
-        grow(box);
-        box.focus();
-        box.setSelectionRange(box.value.length, box.value.length);
+      tools.innerHTML = '<button type="button">+ New paragraph below</button><button type="button">+ Add image</button>' +
+        '<input type="file" accept="image/*" hidden>';
+      var buttons = tools.querySelectorAll('button'), picker = tools.querySelector('input');
+      buttons.forEach(function (b) { b.addEventListener('mousedown', function (e) { e.preventDefault(); }); });   // keep the box focused
+      buttons[0].addEventListener('click', function () {
+        append(box, '');
+      });
+      buttons[1].addEventListener('click', function () {
+        box._busy = true;   // the file dialog takes focus; don't treat that blur as "done"
+        picker.click();
+      });
+      picker.addEventListener('cancel', function () { box._busy = false; box.focus(); });
+      picker.addEventListener('change', function () {
+        var file = picker.files[0];
+        picker.value = '';
+        if (!file) { box._busy = false; box.focus(); return; }
+        say('Adding ' + file.name + '...');
+        var reader = new FileReader();
+        reader.onload = function () {
+          post('/image', { path: SOURCE, name: file.name, data: reader.result.split(',')[1] }).then(function (res) {
+            box._busy = false;
+            if (!res.ok) { say('Image not added: ' + res.message, true); box.focus(); return; }
+            append(box, figure(res.src));
+            say('Image added. Fill in the alt text and caption, then click away to save.');
+          });
+        };
+        reader.readAsDataURL(file);
       });
       box.after(tools);
       box._tools = tools;
@@ -123,9 +146,30 @@
         if (e.key === 'Escape') { box.value = box.dataset.old; box.blur(); }
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); box.blur(); }
       });
-      box.addEventListener('blur', function () { save(box); });
+      box.addEventListener('blur', function () { if (!box._busy) save(box); });
     });
   }
+
+  // Add a new block after the box's text (a blank line separates Markdown blocks)
+  // and put the cursor at the end, or on the caption placeholder if there is one.
+  function append(box, text) {
+    box.value = box.value.replace(/\s+$/, '') + '\n\n' + text;
+    grow(box);
+    box.focus();
+    var at = box.value.lastIndexOf('Caption');
+    if (text && at > -1) box.setSelectionRange(at, at + 'Caption'.length);
+    else box.setSelectionRange(box.value.length, box.value.length);
+  }
+
+  // Figure markup in each page type's own pattern, so captions get numbered:
+  // blog posts use <div class="image"> with a <p> caption, project pages <figure>.
+  // (raw: these Liquid tags go into the page source as written, not rendered here)
+  {% raw %}function figure(src) {
+    if (SOURCE.indexOf('_posts/') === 0) {
+      return '<div class="image">\n  <img src="{{ site.baseurl }}' + src + '" alt="Describe the image" loading="lazy" decoding="async"/>\n  <p>Caption</p>\n</div>';
+    }
+    return '<figure>\n  <img src="{{ \'' + src + '\' | relative_url }}" alt="Describe the image" loading="lazy" decoding="async">\n  <figcaption>Caption</figcaption>\n</figure>';
+  }{% endraw %}
 
   function save(box) {
     // Trailing blank lines (e.g. an unused "New paragraph below") are dropped.
