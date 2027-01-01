@@ -22,7 +22,7 @@ layout: page
   {% if p.video %}
   {% assign vid = p.video | split: '/' | last %}{% assign poster = p.poster | split: '/' | last %}
   <figure>
-    <video src="{{ '/assets/img/portfolio/' | append: vid | relative_url }}" poster="{{ '/assets/img/portfolio/' | append: poster | relative_url }}" muted loop playsinline controls preload="none"></video>
+    <video src="{{ '/assets/img/portfolio/' | append: vid | relative_url }}" poster="{{ '/assets/img/portfolio/' | append: poster | relative_url }}" loop playsinline controls preload="none"></video>
     {% if p.video_caption %}<figcaption>{{ p.video_caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
