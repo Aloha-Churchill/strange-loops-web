@@ -14,26 +14,21 @@ video_caption: The finished film.
 tools: Blender, Python, EEVEE
 ---
 
-I've been curious about the animation process for a while, and have been learning more about Blender over the past year. About a year ago, I thought it would be fun to have a "Strange Loops" mascot, just like 3Blue1Brown has the cute little Pi animation figures. In my original thought of what I wanted this character to be, it should be easy to animate, and have some sort of beautiful mathematical phenomenah incorperated into it. I thought a snail with the fibonacci spiral on it's shell might be a good idea.
+I've been curious about the animation process for a while, and have been learning more about Blender over the past year. About a year ago, I thought it would be fun to have a "Strange Loops" mascot, just like 3Blue1Brown has the cute little Pi animation figures. In my original thought of what I wanted this character to be, it should be easy to animate, and have some sort of beautiful mathematical phenomena incorporated into it. I thought a snail with the fibonacci spiral on its shell might be a good idea.
 
 <figure class="pf-narrow">
   <img src="{{ '/assets/img/portfolio/img-2550.webp' | relative_url }}" alt="Describe the image" loading="lazy" decoding="async">
   <figcaption>Pip v1.0</figcaption>
 </figure>
 
-
-
-
-Finally, a few months ago, I actually got set to try to animate something with this snail character. Because I am a complete amature in animation, I was lucky to find this Blender pre-rigged snail character.
+Finally, a few months ago, I actually got set to try to animate something with this snail character. Because I am a complete amateur in animation, I was lucky to find this Blender pre-rigged snail character.
 
 <figure class="pf-narrow">
   <img src="{{ '/assets/img/portfolio/photo-2026-08-30-14-13-29.webp' | relative_url }}" alt="Describe the image" loading="lazy" decoding="async">
   <figcaption>Pip (Blender Studio)</figcaption>
 </figure>
 
-
-
-After stealing Pip from Blender Studio mwahahah (no worries, it is available for open use), I thought making a little animation sequence about Pip exploring a circuit could be fun, because at the time for some reason I think I got really confused about what voltage was, and also wanted Pip to be a mascot for educational videos. 
+After stealing Pip from [Blender Studio](https://studio.blender.org/characters/) mwahahah (no worries, it is available for open use under CC BY 4.0), I thought making a little animation sequence about Pip exploring a circuit could be fun, because at the time for some reason I think I got really confused about what voltage was, and also wanted Pip to be a mascot for educational videos.
 
 I then started to model an initial scene in Blender. I did this using a bezier spline as the copper pipe, a battery from Sketchfab, and used geometry nodes for the first time to create the grass.
 
@@ -42,7 +37,7 @@ I then started to model an initial scene in Blender. I did this using a bezier s
   <figcaption>First version of Pip's world</figcaption>
 </figure>
 
-I got stuck trying to hand animate this a couple of times and the project went to the back of the to-do list for a little bit. But I came back recently because I was curious if the Blender MCP from Claude could help me with the animation process. 
+I got stuck trying to hand animate this a couple of times and the project went to the back of the to-do list for a little bit. But I came back recently because I was curious if the Blender MCP from Claude could help me with the animation process.
 
 I created a storyboard with the different scenes that I wanted and then gave it to Claude to work with. After a few iterations, I was happy with the basic stills that it created from pictures from blender and then described which motion it should be adding for each scene. A couple more iterations later, and a pretty solid animation sequence emerged. I then used Lyria 3.5 to generate music after giving it some parameters that I wanted (like the click sound when the switch went down) and song idea suggestions. Finally, I wrote the captions and had Claude place these in the correct frames.
 
