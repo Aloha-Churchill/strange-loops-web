@@ -8,7 +8,7 @@ summary: Scan a room with a headset, then point at an object to cut it out and m
 image: mixed-reality-scan.webp
 alt: A 3D point-cloud scan of an apartment seen from above, with several rooms and their furniture, on a black background.
 caption: A scan of an apartment built by our SLAM pipeline, from the midterm presentation.
-video: mixed-reality-demo.mp4
+youtube: SrmHIk0eeLc
 poster: mixed-reality-demo-poster.webp
 video_caption: A demo in the headset. The room is scanned, a pillow is segmented (cyan), and then the segmented pillow is picked up with the controller and thrown across the room.
 with: Darius Lehmann, Trygve Eriksen and Johan Allberg

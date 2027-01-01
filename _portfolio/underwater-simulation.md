@@ -7,7 +7,7 @@ when: Physically Based Simulation, Autumn 2026
 summary: A fish, swaying kelp and 1.1 million water particles that push on each other.
 image: underwater-fish-poster.webp
 alt: A blue fish swims along a sandy canyon floor between rock walls, with kelp on both sides.
-video: underwater-fish.mp4
+youtube: 6CYjUi2tR4w
 poster: underwater-fish-poster.webp
 video_caption: The final render. The fish swims through the canyon and the kelp moves in the water it pushes.
 with: Alexander Bertrand, Oscar Jauffret and Niels Niederwieser
